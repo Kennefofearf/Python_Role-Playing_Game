@@ -214,6 +214,28 @@ COMMON_NODES = {
                 skill_tags=["weapon"],
                 damage_modifiers={"insect": 0.05}
             ),
+            "hunter": Node(
+                name="Hunter",
+                tooltip="Damage against beasts increases by 5%.",
+                points=0,
+                max_points=3,
+                stats={"max_hp": 0, "st": 0, "df": 0, "mp": 0, "ev": 0, "cr": 0, "cd": 0, "hp_rr": 0, "hp_ra": 0},
+                requires=[],
+                unlocks=[],
+                skill_tags=["weapon"],
+                damage_modifiers={"beast": 0.05}
+            ),
+            "murderer": Node(
+                name="Murderer",
+                tooltip="Damage against humanoids increases by 5%.",
+                points=0,
+                max_points=3,
+                stats={"max_hp": 0, "st": 0, "df": 0, "mp": 0, "ev": 0, "cr": 0, "cd": 0, "hp_rr": 0, "hp_ra": 0},
+                requires=[],
+                unlocks=[],
+                skill_tags=["weapon"],
+                damage_modifiers={"humanoid": 0.05}
+            ),
             "nsuns": Node(
                 name="nSuns",
                 tooltip="High-volume progression lifting.",
@@ -314,6 +336,17 @@ COMMON_NODES = {
                 unlocks=["head rattle"],
                 skill_tags=["weapon"]
             ),
+            "combo ender": Node(
+                name="Combo Ender",
+                tooltip="Attempt to end the target's life with a heavy blow for 20 damage. "
+                        "Deals 20% more damage for each ability on cooldown.",
+                points=0,
+                max_points=1,
+                stats={},
+                requires=[],
+                unlocks=["combo ender"],
+                skill_tags=["weapon"]
+            ),
             "vault": Node(
                 name="Vault",
                 tooltip="Leap over the target, landing on their opposite side.",
@@ -323,7 +356,17 @@ COMMON_NODES = {
                 requires=[],
                 unlocks=["vault"],
                 skill_tags=["weapon, armor"]
-            )
+            ),
+            "aura of strength": Node(
+                name="Aura of Strength",
+                tooltip="Increases your strength by 10%. This passive must be equipped to an action bar slot.",
+                points=0,
+                max_points=1,
+                stats={},
+                requires=[],
+                unlocks=["aura of strength"],
+                skill_tags=["weapon, armor"]
+            ),
         }
 
 BLUE_NODES = {

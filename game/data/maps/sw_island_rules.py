@@ -447,11 +447,11 @@ def gem_pickup_locations():
     ]
 
 
-def collision_check(game_map, dy, dx, next_y, next_x):
-    if not (0 <= next_y < len(game_map) and 0 <= next_x < len(game_map[next_y])):
-        return 0, 0
-
-    if game_map[next_y][next_x] in BLOCKED_CELLS:
-        return 0, 0
-
-    return dy, dx
+# def collision_check(game_map, dy, dx, next_y, next_x):
+#     if not (0 <= next_y < len(game_map) and 0 <= next_x < len(game_map[next_y])):
+#         return 0, 0
+#
+#     if game_map[next_y][next_x] in BLOCKED_CELLS:
+#         return 0, 0
+#
+#     return dy, dx

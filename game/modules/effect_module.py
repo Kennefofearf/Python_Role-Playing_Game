@@ -1,3 +1,7 @@
+from systems.collision_system import collision_check, entity_collision_check
+from data.maps.sw_island_rules import BLOCKED_CELLS
+
+
 class DamageEffect:
 
     def __init__(self, base_dmg, scaling_stat, scaling, dmg_type):
@@ -101,9 +105,9 @@ class MovementEffect:
         if self.name == "movement_vault":
             if uy == ty:
                 if ux > tx:
-                    x -= 2
-                elif ux < tx:
                     x += 2
+                elif ux < tx:
+                    x -= 2
             elif ux == tx:
                 if uy > ty:
                     y -= 2
@@ -114,7 +118,7 @@ class MovementEffect:
 
         return yx
 
-    def apply(self, user, target, now):
+    def apply(self, user, target, now, game_map, enemies):
         movement_action = MovementEffect(
             effect_id=self.effect_id,
             name=self.name,
@@ -122,9 +126,19 @@ class MovementEffect:
             yx=self.movement_logic(user, target)
         )
 
-        y, x = movement_action.yx
+        dy, dx = movement_action.yx
 
-        user.position[0] += y
-        user.position[1] += x
+        next_y, next_x = user.future_position(dy, dx)
 
-        return user.position
+        dy, dx = collision_check(game_map, BLOCKED_CELLS, dy, dx, next_y, next_x)
+        if (dy, dx) == (0, 0):
+            return False
+
+        for enemy in enemies:
+            if enemy.alive and enemy is not user:
+                if entity_collision_check(enemy, next_y, next_x):
+                    return False
+
+        user.move(dy, dx)
+
+        return True

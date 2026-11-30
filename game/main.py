@@ -28,7 +28,9 @@ from modules.effect_module import ActiveStun
 from systems.player_persistence.save_character import player_to_dict
 from systems.player_persistence.player_to_json import player_dict_to_json
 from systems.maps.map_system import display_xp_map
-from data.maps.sw_island_rules import collision_check, ENEMY_TYPES, get_enemy_spawns, gem_pickup_locations
+from systems.collision_system import collision_check, entity_collision_check
+from data.maps.sw_island_rules import ENEMY_TYPES, get_enemy_spawns, gem_pickup_locations, \
+    BLOCKED_CELLS
 from data.stat_pickups import STAT_PICKUPS
 from systems.convert_xp_file import load_xp
 
@@ -136,11 +138,8 @@ def world_event_logic(player, py, px, stdscr, combat_messages, inner, scroll_off
     player.regenerate_hp(now)
     update_active_effects(player, now, combat_messages)
     ny, nx = player.future_position(py, px)
-    py, px = collision_check(game_map, py, px, ny, nx)
-
-    if not inside_map(game_map, ny, nx):
-        py, px = 0, 0
-        ny, nx = player.future_position(py, px)
+    py, px = collision_check(game_map, BLOCKED_CELLS, py, px, ny, nx)
+    ny, nx = player.future_position(py, px)
 
     player_hit = player_auto_attack_logic(player, add_log_messages, combat_messages)
     enemy_hit = enemy_auto_attack_logic(enemies, player, add_log_messages, combat_messages)
@@ -175,30 +174,26 @@ def world_event_logic(player, py, px, stdscr, combat_messages, inner, scroll_off
             ey, ex = e.aggro(player)
 
         ney, nex = e.future_position(ey, ex)
-        ey, ex = collision_check(game_map, ey, ex, ney, nex)
+        ey, ex = collision_check(game_map, BLOCKED_CELLS, ey, ex, ney, nex)
+        ney, nex = e.future_position(ey, ex)
 
-        if not inside_map(game_map, ney, nex):
-            ey = 0
-            ex = 0
+        if entity_collision_check(player, ney, nex):
+            ey, ex = 0, 0
 
-        elif (ney, nex) == tuple(player.position):
-            ey = 0
-            ex = 0
+        if not e.movement_range(ey, ex) and not e.is_aggroed:
+            ey, ex = 0, 0
 
-        elif (ny, nx) == tuple(e.position):
-            py = 0
-            px = 0
+        ney, nex = e.future_position(ey, ex)
+
+        if entity_collision_check(e, ny, nx):
+            py, px = 0, 0
 
         elif (ny, nx) == (ney, nex):
             py = 0
             px = 0
 
-        if not e.movement_range(ey, ex) and not e.is_aggroed:
-            # if not e.is_attacking and e.return_home():
-            #     ey -= e.position[0] - e.home_position[0]
-            #     ex -= e.position[1] - e.home_position[1]
 
-            ey, ex = 0, 0
+        ny, nx = player.future_position(py, px)
 
         e.move(ey, ex)
 
@@ -410,7 +405,8 @@ def gamestart(stdscr, player):
             ability_id = player.ability_slots[slot]
 
             if ability_id:
-                success, message = use_ability(player, player.target, ability_id, time.time(), combat_messages)
+                success, message = use_ability(player, player.target, ability_id, time.time(), game_map, enemies,
+                                               combat_messages)
 
                 if not success:
                     add_log_messages(combat_messages, [(message, 0)])

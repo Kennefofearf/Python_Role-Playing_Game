@@ -29,7 +29,7 @@ def draw_action_bar(action_bar, player):
         if ability_id is not None:
             ability = COMMON_WEAPON_ABILITIES[ability_id]
 
-            if not player.weapon or ability_id not in player.weapon.unlocked_abilities:
+            if not player.has_equipped_ability(ability_id):
                 action_bar.addstr(1, col, f"{slot}: {ability.name}", curses.color_pair(UNAVAILABLE))
             else:
                 cooldown_end = player.cooldowns.get(ability_id, 0)

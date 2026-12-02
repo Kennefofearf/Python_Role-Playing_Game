@@ -38,6 +38,12 @@ def in_range(user, target, ability_data):
     return dist <= ability_data.range
 
 
+def update_cooldowns(unit, now):
+    for ability_id, expires_at in list(unit.cooldowns.items()):
+        if now >= expires_at:
+            del unit.cooldowns[ability_id]
+
+
 def update_active_effects(unit, now, combat_messages=None):
     for effect in unit.active_effects[:]:
         if isinstance(effect, MovementEffect):

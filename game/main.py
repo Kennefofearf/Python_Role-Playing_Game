@@ -4,7 +4,7 @@ import os
 
 from UI.title_screen import title_screen
 from modules.gem_module import StrGem, DefGem, HPGem, EvaGem, ReGem
-from systems.combat.ability_logic import use_ability, update_active_effects
+from systems.combat.ability_logic import use_ability, update_active_effects, update_cooldowns
 from curses import wrapper
 from systems.combat.combat import player_auto_attack_logic, enemy_auto_attack_logic
 from UI.inventory_screen import open_inventory_window
@@ -136,6 +136,7 @@ def world_event_logic(player, py, px, stdscr, combat_messages, inner, scroll_off
     win_h, win_w = enemy_window.getmaxyx()
 
     player.regenerate_hp(now)
+    update_cooldowns(player, now)
     update_active_effects(player, now, combat_messages)
     ny, nx = player.future_position(py, px)
     py, px = collision_check(game_map, BLOCKED_CELLS, py, px, ny, nx)

@@ -263,6 +263,18 @@ class Player:
 
         return bonus_dmg
 
+    def aura_stat_bonuses(self):
+        bonus = 0
+
+        # Aura of Strength
+
+        if (self.has_equipped_ability("aura of strength")
+                and "aura of strength" in self.ability_slots.values()):
+
+            bonus = self.base_st * 0.1
+
+        return self.base_st + bonus
+
     def has_equipped_ability(self, ability_id):
 
         equipment = [self.weapon, self.head, self.chest, self.feet]

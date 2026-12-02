@@ -97,4 +97,21 @@ COMMON_WEAPON_ABILITIES = {
             )
         ]
     ),
+    "combo ender": Ability(
+        ability_id="combo ender",
+        name="combo_ender",
+        tooltip="Attempt to end the target's life with a heavy blow. "
+                        "Deals 20% more damage for each ability on cooldown.",
+        cooldown=90,
+        range=1,
+        target_type="enemy",
+        effects=[
+            DamageEffect(
+                base_dmg=20,
+                scaling_stat="st",
+                scaling=0.5,
+                dmg_type=["physical"]
+            )
+        ]
+    )
 }

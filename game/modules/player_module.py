@@ -1,6 +1,7 @@
 import random
 from modules.item_module import Item
 from data.skill_node_data import COMMON_NODES, CAPSTONE_NODES, NODE_POOLS
+from systems.combat.abilities.auras import aura_of_strength_bonus
 
 
 class Player:
@@ -97,6 +98,8 @@ class Player:
             if item is None:
                 continue
             bonus += Item.total_bonus(item, "st")
+
+        bonus += aura_of_strength_bonus(self)
 
         return self.base_st + bonus
 
@@ -262,18 +265,6 @@ class Player:
                     bonus_dmg += node_data.damage_modifiers[species] * node["points"]
 
         return bonus_dmg
-
-    def aura_stat_bonuses(self):
-        bonus = 0
-
-        # Aura of Strength
-
-        if (self.has_equipped_ability("aura of strength")
-                and "aura of strength" in self.ability_slots.values()):
-
-            bonus = self.base_st * 0.1
-
-        return self.base_st + bonus
 
     def has_equipped_ability(self, ability_id):
 

@@ -2,6 +2,7 @@ from shutil import move
 
 from modules.ability_module import Ability
 from modules.effect_module import DamageEffect, DotEffect, StunEffect, MovementEffect
+from systems.combat.abilities.specialized_effects import combo_ender_bonus
 
 COMMON_WEAPON_ABILITIES = {
     "gash": Ability(
@@ -110,7 +111,8 @@ COMMON_WEAPON_ABILITIES = {
                 base_dmg=20,
                 scaling_stat="st",
                 scaling=0.5,
-                dmg_type=["physical"]
+                dmg_type=["physical"],
+                bonus_func=combo_ender_bonus()
             )
         ]
     )

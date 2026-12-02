@@ -4,24 +4,20 @@ from data.maps.sw_island_rules import BLOCKED_CELLS
 
 class DamageEffect:
 
-    def __init__(self, effect_id, name, base_dmg, scaling_stat, scaling, dmg_type):
+    def __init__(self, effect_id, name, base_dmg, scaling_stat, scaling, dmg_type, bonus_func=None):
         self.base_dmg = base_dmg
         self.scaling_stat = scaling_stat
         self.scaling = scaling
         self.dmg_type = dmg_type
+        self.bonus_func = bonus_func
 
     def apply(self, user, target, now):
         stat_value = getattr(user, self.scaling_stat, 0)
 
         total_dmg = self.base_dmg + (stat_value * self.scaling)
 
-        if self.name == "combo_ender":
-            cooldown_count = len(user.cooldowns)
-            if "combo_ender" in user.cooldowns:
-                cooldown_count -= 1
-
-            bonus = self.base_dmg * 0.2 * cooldown_count
-            total_dmg += bonus
+        if self.bonus_func is not None:
+            total_dmg += self.bonus_func(self, user, target, now)
 
         total_dmg = round(total_dmg)
 

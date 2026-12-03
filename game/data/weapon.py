@@ -1,6 +1,7 @@
 from data.affix_data import ALL_AFFIXES
 from modules.item_module import Item
 from systems.items.item_scaling import get_item_level_multiplier, get_base_dmg_multiplier
+from systems.combat.abilities.damage_passives import get_bonus_damage
 
 
 class Weapon(Item):
@@ -24,7 +25,9 @@ class Weapon(Item):
         base_multiplier = get_base_dmg_multiplier(self.item_lvl)
         scaled_base = round(self.base_min_dmg * base_multiplier)
 
-        return scaled_base + bonus
+        _, min_bonus = get_bonus_damage(self)
+
+        return scaled_base + bonus + min_bonus
 
     @property
     def max_dmg(self):
@@ -38,7 +41,9 @@ class Weapon(Item):
         base_multiplier = get_base_dmg_multiplier(self.item_lvl)
         scaled_base = round(self.base_max_dmg * base_multiplier)
 
-        return scaled_base + bonus
+        max_bonus, _ = get_bonus_damage(self)
+
+        return scaled_base + bonus + max_bonus
 
     def calculate_item_xp_requirement(self):
         average_attack_cooldown = 1.0

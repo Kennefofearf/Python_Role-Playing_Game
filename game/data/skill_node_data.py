@@ -178,10 +178,30 @@ COMMON_NODES = {
                 tooltip="Knowledge is power.",
                 points=0,
                 max_points=3,
-                stats={"max_hp": 0, "st": 0, "df": 0, "mp": 1, "ev": 0, "cr": 0, "cd": 0, "hp_rr": 0, "hp_ra": 0},
+                stats={"max_hp": 0, "st": 0, "df": 0, "mp": 2, "ev": 0, "cr": 0, "cd": 0, "hp_rr": 0, "hp_ra": 0},
                 requires=[],
                 unlocks=[],
                 skill_tags=["weapon", "armor"]
+            ),
+            "bulky nerd": Node(
+                name="Bulky Nerd",
+                tooltip="Your enemies don't expect a six pack on a mage.",
+                points=0,
+                max_points=3,
+                stats={"max_hp": 0, "st": 0, "df": 1, "mp": 1, "ev": 0, "cr": 0, "cd": 0, "hp_rr": 0, "hp_ra": 0},
+                requires=[],
+                unlocks=[],
+                skill_tags=["armor"]
+            ),
+            "cowering nerd": Node(
+                name="Cowering Nerd",
+                tooltip="Run from fights you can't win.",
+                points=0,
+                max_points=3,
+                stats={"max_hp": 0, "st": 0, "df": 0, "mp": 1, "ev": 1, "cr": 0, "cd": 0, "hp_rr": 0, "hp_ra": 0},
+                requires=[],
+                unlocks=[],
+                skill_tags=["armor"]
             ),
             "called shot": Node(
                 name="Called Shot",
@@ -189,6 +209,16 @@ COMMON_NODES = {
                 points=0,
                 max_points=3,
                 stats={"max_hp": 0, "st": 0, "df": 0, "mp": 0, "ev": 0, "cr": 1, "cd": 0, "hp_rr": 0, "hp_ra": 0},
+                requires=[],
+                unlocks=[],
+                skill_tags=["weapon", "armor"]
+            ),
+            "criticool": Node(
+                name="Criticool",
+                tooltip="Crits are more your style.",
+                points=0,
+                max_points=3,
+                stats={"max_hp": 0, "st": 0, "df": 0, "mp": 0, "ev": 0, "cr": 1, "cd": 1, "hp_rr": 0, "hp_ra": 0},
                 requires=[],
                 unlocks=[],
                 skill_tags=["weapon", "armor"]
@@ -236,6 +266,17 @@ COMMON_NODES = {
                 skill_tags=["weapon"],
                 damage_modifiers={"humanoid": 0.05}
             ),
+            "misomaniac": Node(
+                name="Misomaniac",
+                tooltip="Damage against all enemy types increases by 5%.",
+                points=0,
+                max_points=1,
+                stats={"max_hp": 0, "st": 0, "df": 0, "mp": 0, "ev": 0, "cr": 0, "cd": 0, "hp_rr": 0, "hp_ra": 0},
+                requires=[],
+                unlocks=[],
+                skill_tags=["weapon"],
+                damage_modifiers={"all": 0.05}
+            ),
             "nsuns": Node(
                 name="nSuns",
                 tooltip="High-volume progression lifting.",
@@ -282,6 +323,16 @@ COMMON_NODES = {
                 points=0,
                 max_points=3,
                 stats={"max_hp": 8, "st": 0, "df": 0, "mp": 0, "ev": 0, "cr": 0, "cd": 0, "hp_rr": 0, "hp_ra": 0},
+                requires=[],
+                unlocks=[],
+                skill_tags=["weapon", "armor"]
+            ),
+            "hp dump": Node(
+                name="HP Dump",
+                tooltip="For when you're floating too many skill points.",
+                points=0,
+                max_points=50,
+                stats={"max_hp": 1, "st": 0, "df": 0, "mp": 0, "ev": 0, "cr": 0, "cd": 0, "hp_rr": 0, "hp_ra": 0},
                 requires=[],
                 unlocks=[],
                 skill_tags=["weapon", "armor"]
@@ -441,16 +492,16 @@ CAPSTONE_NODES = {
                 unlocks=[],
                 skill_tags=["weapon", "armor"]
             ),
-            # "raw numbers": Node(
-            #     name="Raw Numbers",
-            #     tooltip="Increases your minimum damage by 3 and maximum damage by 5.",
-            #     points=0,
-            #     max_points=1,
-            #     stats={"max_hp": 0, "st": 0, "df": 0, "mp": 0, "ev": 0, "cr": 0, "cd": 0, "hp_rr": 0, "hp_ra": 0},
-            #     requires=[],
-            #     unlocks=[],
-            #     skill_tags=["weapon"]
-            # )
+            "raw numbers": Node(
+                name="Raw Numbers",
+                tooltip="Increases your minimum damage by 3 and maximum damage by 5.",
+                points=0,
+                max_points=1,
+                stats={"max_hp": 0, "st": 0, "df": 0, "mp": 0, "ev": 0, "cr": 0, "cd": 0, "hp_rr": 0, "hp_ra": 0},
+                requires=[],
+                unlocks=[],
+                skill_tags=["weapon"]
+            )
     },
     "green": {
             "level up": Node(

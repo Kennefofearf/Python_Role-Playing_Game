@@ -1,6 +1,7 @@
 import random
 
 from systems.items.loot_generator import roll_item_drop
+from systems.combat.abilities.xp_passives import get_bonus_xp
 from modules.item_module import Item
 from UI.colors import get_rarity_color
 import time
@@ -63,7 +64,10 @@ def player_auto_attack_logic(player, add_log_messages, combat_messages):
                                                    ("!", 0)])
 
             if player.weapon:
-                Item.gain_item_xp(player.weapon, 3)
+                amount = 3
+                amount += get_bonus_xp(player)
+
+                Item.gain_item_xp(player.weapon, amount)
 
         if not target.alive:
             player.xp_gain(target.xp)
@@ -124,11 +128,16 @@ def enemy_auto_attack_logic(enemies, player, add_log_messages, combat_messages):
 
                 player.take_dmg(max(0, dmg))
 
+                amount = 3
                 if player.chest:
-                    Item.gain_item_xp(player.chest, 3)
+                    amount += get_bonus_xp(player)
+
+                    Item.gain_item_xp(player.chest, amount)
 
                 if player.head:
-                    Item.gain_item_xp(player.head, 3)
+                    amount += get_bonus_xp(player)
+
+                    Item.gain_item_xp(player.head, amount)
 
                 enemy.last_attack_time = now
                 add_log_messages(combat_messages,

@@ -1,5 +1,6 @@
 from systems.collision_system import collision_check, entity_collision_check
 from data.maps.sw_island_rules import BLOCKED_CELLS
+from systems.combat.abilities.movement import movement_bonus
 
 
 class DamageEffect:
@@ -96,48 +97,22 @@ class StunEffect:
 
 
 class MovementEffect:
-    def __init__(self, effect_id, name, verb, yx):
+    def __init__(self, effect_id, name, verb):
         self.effect_id = effect_id
         self.name = name
         self.verb = verb
-        self.yx = yx
-
-    def movement_logic(self, user, target):
-        uy, ux = user.position
-        ty, tx = target.position
-        y, x = (0, 0)
-
-        if self.name == "movement_vault":
-            if uy == ty:
-                if ux > tx:
-                    x += 2
-                elif ux < tx:
-                    x -= 2
-            elif ux == tx:
-                if uy > ty:
-                    y -= 2
-                elif uy < ty:
-                    y += 2
-
-        yx = (y, x)
-
-        return yx
 
     def apply(self, user, target, now, game_map, enemies):
-        movement_action = MovementEffect(
-            effect_id=self.effect_id,
-            name=self.name,
-            verb=self.verb,
-            yx=self.movement_logic(user, target)
-        )
-
-        dy, dx = movement_action.yx
+        dy, dx = movement_bonus(self.effect_id, user, target)
 
         next_y, next_x = user.future_position(dy, dx)
 
         dy, dx = collision_check(game_map, BLOCKED_CELLS, dy, dx, next_y, next_x)
+
         if (dy, dx) == (0, 0):
             return False
+
+        next_y, next_x = user.future_position(dy, dx)
 
         for enemy in enemies:
             if enemy.alive and enemy is not user:

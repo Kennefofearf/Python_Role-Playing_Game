@@ -91,10 +91,9 @@ COMMON_WEAPON_ABILITIES = {
         target_type="enemy",
         effects=[
             MovementEffect(
-                effect_id="movement",
-                name="movement_vault",
-                verb="vaults over ",
-                yx= (0, 0)
+                effect_id="movement_vault",
+                name="vault",
+                verb="vaults over "
             )
         ]
     ),

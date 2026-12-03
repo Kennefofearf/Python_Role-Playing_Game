@@ -1,7 +1,7 @@
 import random
 from modules.item_module import Item
 from data.skill_node_data import COMMON_NODES, CAPSTONE_NODES, NODE_POOLS
-from systems.combat.abilities.auras import aura_of_strength_bonus
+from systems.combat.abilities.auras import get_passive_bonus
 
 
 class Player:
@@ -89,7 +89,7 @@ class Player:
     #         self._hp = self.max_hp
 
     @property
-    def st(self):
+    def st(self, stat):
         bonus = 0
 
         equipment = [self.weapon, self.head, self.chest, self.feet]
@@ -99,7 +99,7 @@ class Player:
                 continue
             bonus += Item.total_bonus(item, "st")
 
-        bonus += aura_of_strength_bonus(self)
+        bonus += get_passive_bonus(self, "st")
 
         return self.base_st + bonus
 

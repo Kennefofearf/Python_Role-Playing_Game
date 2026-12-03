@@ -7,3 +7,18 @@ def aura_of_strength_bonus(user):
         return user.base_st * 0.1
 
     return 0
+
+
+PASSIVE_EFFECTS = {
+    "st": [aura_of_strength_bonus],
+    "df": [],
+    "max_hp": [],
+}
+
+def get_passive_bonus(user, stat):
+    bonus = 0
+
+    for effect in PASSIVE_EFFECTS.get(stat, []):
+        bonus += effect(user)
+
+    return bonus

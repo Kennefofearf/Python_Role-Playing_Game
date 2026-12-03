@@ -431,16 +431,16 @@ CAPSTONE_NODES = {
                 unlocks=[],
                 skill_tags=["weapon", "armor"]
             ),
-            # "apprentice": Node(
-            #     name="Apprentice",
-            #     tooltip="Equipment in your other slots gain +1 xp.",
-            #     points=0,
-            #     max_points=1,
-            #     stats={"max_hp": 0, "st": 0, "df": 0, "mp": 0, "ev": 0, "cr": 0, "cd": 0, "hp_rr": 0, "hp_ra": 0},
-            #     requires=[],
-            #     unlocks=[],
-            #     skill_tags=["weapon", "armor"]
-            # ),
+            "apprentice": Node(
+                name="Apprentice",
+                tooltip="All equipment gets +1 xp per gain.",
+                points=0,
+                max_points=1,
+                stats={"max_hp": 0, "st": 0, "df": 0, "mp": 0, "ev": 0, "cr": 0, "cd": 0, "hp_rr": 0, "hp_ra": 0},
+                requires=[],
+                unlocks=[],
+                skill_tags=["weapon", "armor"]
+            ),
             # "raw numbers": Node(
             #     name="Raw Numbers",
             #     tooltip="Increases your minimum damage by 3 and maximum damage by 5.",

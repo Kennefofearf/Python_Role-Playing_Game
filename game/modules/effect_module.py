@@ -18,7 +18,7 @@ class DamageEffect:
         total_dmg = self.base_dmg + (stat_value * self.scaling)
 
         if self.bonus_func is not None:
-            total_dmg += self.bonus_func(self, user, target, now)
+            total_dmg += self.bonus_func(self, user, now)
 
         total_dmg = round(total_dmg)
 

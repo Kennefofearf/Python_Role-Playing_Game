@@ -5,7 +5,7 @@ from systems.combat.abilities.movement import movement_bonus
 
 class DamageEffect:
 
-    def __init__(self, effect_id, name, base_dmg, scaling_stat, scaling, dmg_type, bonus_func=None):
+    def __init__(self, base_dmg, scaling_stat, scaling, dmg_type, bonus_func=None):
         self.base_dmg = base_dmg
         self.scaling_stat = scaling_stat
         self.scaling = scaling
@@ -28,6 +28,17 @@ class DamageEffect:
         target.take_dmg(total_dmg)
 
         return total_dmg
+
+
+# class CounterEffect:
+#     def __init__(self, effect_id, name, bonus_dmg, bonus_dmg_taken):
+#         self.effect_id = effect_id
+#         self.name = name
+#         self.bonus_dmg = bonus_dmg
+#         self.bonus_dmg_taken = bonus_dmg_taken
+#
+#     def apply(self, user, target, now):
+#
 
 
 class ActiveDot:

@@ -114,5 +114,25 @@ COMMON_WEAPON_ABILITIES = {
                 bonus_func=combo_ender_bonus()
             )
         ]
+    ),
+    "prefect dodge": Ability(
+        ability_id="perfect dodge",
+        name="Perfect Dodge",
+        tooltip="Attempt to dodge an attack at the last second. "
+                        "Increases follow up damage based on how how close the ability was executed to the enemy's attack."
+                        "Failure to dodge causes the enemy's next hit to do 100% more damage."
+                        "(Follow up damage gets a +modifier from EVA.)",
+        cooldown=120,
+        range=1,
+        target_type="enemy",
+        effects=[
+            CounterEffect(
+                base_dmg=0,
+                scaling_stat="ev",
+                scaling=0.1,
+                dmg_type=["physical"],
+                bonus_func=combo_ender_bonus()
+            )
+        ]
     )
 }

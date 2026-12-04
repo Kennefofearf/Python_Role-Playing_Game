@@ -535,6 +535,19 @@ CAPSTONE_NODES = {
                 unlocks=[],
                 skill_tags=["weapon", "armor"]
             ),
+            "perfect dodge": Node(
+                name="Perfect Dodge",
+                tooltip="Attempt to dodge an attack at the last second. "
+                        "Increases follow up damage based on how how close the ability was executed to the enemy's attack."
+                        "Failure to dodge causes the enemy's next hit to do 100% more damage."
+                        "(Follow up damage gets a +modifier from EVA.)",
+                points=0,
+                max_points=1,
+                stats={"max_hp": 0, "st": 0, "df": 0, "mp": 0, "ev": 0, "cr": 0, "cd": 0, "hp_rr": 0, "hp_ra": 0},
+                requires=[],
+                unlocks=[],
+                skill_tags=["weapon", "armor"]
+            ),
     },
     "blue": {
             "troll dna": Node(

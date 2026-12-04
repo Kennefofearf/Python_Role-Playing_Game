@@ -30,6 +30,7 @@ class Player:
         self.damaged = False
         self.active_effects = []
         self.cooldowns = {}
+        self.failed_dodge = False
 
         # combat passives
 
@@ -314,6 +315,8 @@ class Player:
     def take_dmg(self, dmg):
         if dmg <= 0:
             dmg = 0
+
+
         self._hp -= dmg
         self.damaged = True
         if self._hp <= 0:

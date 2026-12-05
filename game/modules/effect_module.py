@@ -1,6 +1,7 @@
 from systems.collision_system import collision_check, entity_collision_check
 from data.maps.sw_island_rules import BLOCKED_CELLS
 from systems.combat.abilities.movement import movement_bonus
+from systems.combat.abilities.counter_abilities import dodge_result
 
 
 class DamageEffect:
@@ -30,15 +31,17 @@ class DamageEffect:
         return total_dmg
 
 
-# class CounterEffect:
-#     def __init__(self, effect_id, name, bonus_dmg, bonus_dmg_taken):
-#         self.effect_id = effect_id
-#         self.name = name
-#         self.bonus_dmg = bonus_dmg
-#         self.bonus_dmg_taken = bonus_dmg_taken
-#
-#     def apply(self, user, target, now):
-#
+class CounterEffect:
+    def __init__(self, effect_id, name):
+        self.effect_id = effect_id
+        self.name = name
+
+    def apply(self, user, target, now):
+        bonus_dmg, bonus_dmg_taken = dodge_result(self.effect_id, user, target, now)
+
+        target.take_dmg((user.st - target.df) * bonus_dmg)
+        user.take_dmg((target.st - user.df) * bonus_dmg_taken)
+
 
 
 class ActiveDot:

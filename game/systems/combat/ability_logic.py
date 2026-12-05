@@ -1,5 +1,5 @@
 from data.weapons_abilities_data import COMMON_WEAPON_ABILITIES
-from modules.effect_module import DamageEffect, DotEffect, StunEffect, ActiveDot, MovementEffect
+from modules.effect_module import DamageEffect, DotEffect, StunEffect, ActiveDot, MovementEffect, CounterEffect
 
 
 def rebuild_abilities(unit):
@@ -97,7 +97,7 @@ def use_ability(user, target, ability_id, now, game_map, enemies,
 
             elif isinstance(effect, MovementEffect):
                 if result:
-                    combat_messages.append([(f"{user.name} ", 1), (f"{effect.verb} ", 0), (f"{target.name} ", 1)])
+                    combat_messages.append([(f"{user.name} ", 2), (f"{effect.verb} ", 0), (f"{target.name} ", 1)])
                 else:
                     combat_messages.append([("Failed... Landing space is blocked!", 2)])
                     return False, "landing_blocked"
@@ -107,6 +107,20 @@ def use_ability(user, target, ability_id, now, game_map, enemies,
 
             elif isinstance(effect, StunEffect):
                 combat_messages.append([(f"{target.name} ", 1), ("is stunned!", 0)])
+
+            elif isinstance(effect, CounterEffect):
+                e_dmg, p_dmg = result
+                if e_dmg > 0:
+                    combat_messages.append([(f"{user.name} ", 2), ("narrowly dodges ", 0),
+                                            (f"{target.name}", 1), ("'s attack!", 2)])
+                    combat_messages.append([(f"{user.name} ", 2), ("counterattacks ", 0),
+                                            (f"{target.name} ", 1), ("for ", 0), (f"{e_dmg}!!!", 2)])
+                elif p_dmg > 0:
+                    combat_messages.append([(f"{target.name} ", 1), ("catches ", 0),
+                                            (f"{user.name}", 2), ("'s dodge attempt!", 0)])
+                    combat_messages.append([(f"{target.name} ", 1), ("++CRUSHES++ ", 0),
+                                            (f"{user.name} ", 2), ("for ", 0), (f"{p_dmg}!!!", 1)])
+
 
     user.cooldowns[ability_id] = now + ability.cooldown
 

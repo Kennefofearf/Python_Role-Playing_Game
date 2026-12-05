@@ -39,8 +39,13 @@ class CounterEffect:
     def apply(self, user, target, now):
         bonus_dmg, bonus_dmg_taken = dodge_result(self.effect_id, user, target, now)
 
-        target.take_dmg((user.st - target.df) * bonus_dmg)
-        user.take_dmg((target.st - user.df) * bonus_dmg_taken)
+        target_dmg_received = (user.st - target.df) * bonus_dmg
+        user_dmg_received = (target.st - user.df) * bonus_dmg_taken
+
+        target.take_dmg(target_dmg_received)
+        user.take_dmg(user_dmg_received)
+
+        return target_dmg_received, user_dmg_received
 
 
 

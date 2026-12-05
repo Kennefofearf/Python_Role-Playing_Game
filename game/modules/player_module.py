@@ -90,7 +90,7 @@ class Player:
     #         self._hp = self.max_hp
 
     @property
-    def st(self, stat):
+    def st(self):
         bonus = 0
 
         equipment = [self.weapon, self.head, self.chest, self.feet]

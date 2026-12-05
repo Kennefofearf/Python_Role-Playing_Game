@@ -1,14 +1,12 @@
-from data.weapon import Weapon
-
-
 def raw_numbers_bonus(item):
     max_bonus, min_bonus = 0, 0
 
-    raw_num_node = item.skill_tree.get("raw numbers")
+    if "raw numbers" in item.skill_tree:
+        raw_num_node = item.skill_tree.get("raw numbers")
 
-    if raw_num_node.points > 0:
-        max_bonus = 5
-        min_bonus = 3
+        if raw_num_node.points > 0:
+            max_bonus = 5
+            min_bonus = 3
 
     return max_bonus, min_bonus
 

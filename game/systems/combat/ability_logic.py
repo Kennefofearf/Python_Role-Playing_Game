@@ -112,9 +112,9 @@ def use_ability(user, target, ability_id, now, game_map, enemies,
                 e_dmg, p_dmg = result
                 if e_dmg > 0:
                     combat_messages.append([(f"{user.name} ", 2), ("narrowly dodges ", 0),
-                                            (f"{target.name}", 1), ("'s attack!", 2)])
+                                            (f"{target.name}", 1), ("'s attack!", 0)])
                     combat_messages.append([(f"{user.name} ", 2), ("counterattacks ", 0),
-                                            (f"{target.name} ", 1), ("for ", 0), (f"{e_dmg}!!!", 2)])
+                                            (f"{target.name} ", 1), ("for ", 0), (f"{e_dmg}", 2), ("!!!", 0)])
                 elif p_dmg > 0:
                     combat_messages.append([(f"{target.name} ", 1), ("catches ", 0),
                                             (f"{user.name}", 2), ("'s dodge attempt!", 0)])

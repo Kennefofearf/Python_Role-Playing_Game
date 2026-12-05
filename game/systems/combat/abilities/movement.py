@@ -14,9 +14,9 @@ def vault_movement(user, target):
         elif uy < ty:
             y += 2
     else:
-        return x, y
+        return y, x
 
-    return x, y
+    return y, x
 
 
 MOVEMENT_EFFECTS = {

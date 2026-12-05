@@ -1,7 +1,7 @@
 from shutil import move
 
 from modules.ability_module import Ability
-from modules.effect_module import DamageEffect, DotEffect, StunEffect, MovementEffect
+from modules.effect_module import DamageEffect, DotEffect, StunEffect, MovementEffect, CounterEffect
 from systems.combat.abilities.specialized_effects import combo_ender_bonus
 
 COMMON_WEAPON_ABILITIES = {
@@ -111,11 +111,11 @@ COMMON_WEAPON_ABILITIES = {
                 scaling_stat="st",
                 scaling=0.5,
                 dmg_type=["physical"],
-                bonus_func=combo_ender_bonus()
+                bonus_func=combo_ender_bonus
             )
         ]
     ),
-    "prefect dodge": Ability(
+    "perfect dodge": Ability(
         ability_id="perfect dodge",
         name="Perfect Dodge",
         tooltip="Attempt to dodge an attack at the last second. "
@@ -127,11 +127,8 @@ COMMON_WEAPON_ABILITIES = {
         target_type="enemy",
         effects=[
             CounterEffect(
-                base_dmg=0,
-                scaling_stat="ev",
-                scaling=0.1,
-                dmg_type=["physical"],
-                bonus_func=combo_ender_bonus()
+                effect_id="perfect_dodge",
+                name="Perfect Dodge",
             )
         ]
     )

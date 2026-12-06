@@ -54,7 +54,7 @@ GREEN_AFFIXES = {
             item_type=["weapon", "armor"],
             rarity="green"
         ),
-        "of thickness": Affix(
+        "of_thickness": Affix(
             name="of Thickness",
             affix_type="suffix",
             affix_stats={"max_hp": 5},
@@ -64,7 +64,7 @@ GREEN_AFFIXES = {
             item_type=["armor"],
             rarity="green"
         ),
-        "of grizzly hands": Affix(
+        "of_grizzly_hands": Affix(
             name="of Grizzly Hands",
             affix_type="suffix",
             affix_stats={"max_hp": 10, "st": 3},
@@ -146,7 +146,28 @@ BLUE_AFFIXES = {
             max_dmg=random.choice([4, 5, 6]),
             item_type=["weapon", "armor"],
             rarity="blue"
-        )}
+    ),
+    "the_dead_queen's": Affix(
+            name="The Dead Queen's",
+            affix_type="prefix",
+            affix_stats={"max_hp": 25, "st": 7, "df": 4},
+            ac=0,
+            min_dmg=random.choice([3, 4, 5]),
+            max_dmg=random.choice([4, 5, 6]),
+            item_type=["weapon", "armor"],
+            rarity="blue"
+    ),
+    "chosen_one's": Affix(
+            name="Chosen One's",
+            affix_type="prefix",
+            affix_stats={"max_hp": 4, "st": 4, "df": 4, "mp": 4, "ev": 4},
+            ac=0,
+            min_dmg=random.choice([3, 4, 5]),
+            max_dmg=random.choice([4, 5, 6]),
+            item_type=["weapon", "armor"],
+            rarity="blue"
+    )
+}
 
 YELLOW_AFFIXES = {
     "of_the_burning_moonlight": Affix(

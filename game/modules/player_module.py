@@ -65,6 +65,7 @@ class Player:
 
     @hp.setter
     def hp(self, value):
+
         self._hp = max(0, min(value, self.base_max_hp))
 
     @property
@@ -315,7 +316,6 @@ class Player:
     def take_dmg(self, dmg):
         if dmg <= 0:
             dmg = 0
-
 
         self._hp -= dmg
         self.damaged = True

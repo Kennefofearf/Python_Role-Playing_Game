@@ -9,6 +9,15 @@ def aura_of_strength_bonus(user):
     return 0
 
 
+def berserk_aura_bonus(user):
+    if (user.has_equipped_ability("berserk aura")
+    and "berserk aura" in user.ability_slots.values()):
+
+        return 0.5
+
+    return 1.0
+
+
 AURA_EFFECTS = {
     "st": [aura_of_strength_bonus],
     "df": [],

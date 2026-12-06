@@ -2,6 +2,7 @@ import random
 
 from systems.items.loot_generator import roll_item_drop
 from systems.combat.abilities.xp_passives import get_bonus_xp
+from systems.combat.abilities.auras import berserk_aura_bonus
 from modules.item_module import Item
 from UI.colors import get_rarity_color
 import time
@@ -18,6 +19,8 @@ def player_auto_attack_logic(player, add_log_messages, combat_messages):
 
     target = player.target
 
+    attack_cooldown = player.attack_cooldown * berserk_aura_bonus(player)
+
     if target is None:
         return
 
@@ -27,7 +30,8 @@ def player_auto_attack_logic(player, add_log_messages, combat_messages):
 
     if is_adjacent(player.position, target.position):
         now = time.time()
-        if now - player.last_attack_time >= player.attack_cooldown:
+
+        if now - player.last_attack_time >= attack_cooldown:
 
             if player.weapon:
                 dmg = (random.randint((player.weapon.min_dmg + player.st),
@@ -55,6 +59,9 @@ def player_auto_attack_logic(player, add_log_messages, combat_messages):
 
             target.take_dmg(dmg)
             player.last_attack_time = now
+
+            if berserk_aura_bonus(player) == 0.5:
+                player.take_dmg(1)
 
             if is_crit:
                 add_log_messages(combat_messages, [("+++++", 0), (f"{player.name} ", 2), ("crits ", 0), (f"{target.name} ", 1),

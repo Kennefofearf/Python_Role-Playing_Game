@@ -560,6 +560,27 @@ CAPSTONE_NODES = {
                 unlocks=[],
                 skill_tags=["weapon", "armor"]
             ),
+            "all or nothing": Node(
+                name="All of Nothing",
+                tooltip="Swing your weapon with all of your might, destroying it,"
+                        "and doing 2000% percent more attack damage on the swing.",
+                points=0,
+                max_points=1,
+                stats={"max_hp": 0},
+                requires=[],
+                unlocks=[],
+                skill_tags=["weapon"]
+            ),
+            "berserk aura": Node(
+                name="Berserk Aura",
+                tooltip="Attack 50% faster but lose 1 hp per attack. Must be equipped on the action bar.",
+                points=0,
+                max_points=1,
+                stats={"max_hp": 0},
+                requires=[],
+                unlocks=[],
+                skill_tags=["weapon", "armor"]
+            ),
     },
     "yellow": {
             "curse of dwarfism": Node(

@@ -3,3 +3,13 @@ def combo_ender_bonus(effect, user, now):
                          if expires_at > now and ability_id != "combo_ender")
 
     return effect.base_dmg * 0.2 * cooldown_count
+
+
+def all_or_nothing_bonus(effect, user, now):
+    if user.weapon:
+
+        aon_dmg = (effect.base_dmg + user.weapon.min_dmg + user.weapon.max_dmg + user.st) * 20
+        user.inventory[user.weapon] = None
+        user.weapon = None
+
+    return aon_dmg

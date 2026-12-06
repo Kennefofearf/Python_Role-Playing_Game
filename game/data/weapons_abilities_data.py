@@ -2,7 +2,7 @@ from shutil import move
 
 from modules.ability_module import Ability
 from modules.effect_module import DamageEffect, DotEffect, StunEffect, MovementEffect, CounterEffect
-from systems.combat.abilities.specialized_effects import combo_ender_bonus
+from systems.combat.abilities.specialized_effects import combo_ender_bonus, all_or_nothing_bonus
 
 COMMON_WEAPON_ABILITIES = {
     "gash": Ability(
@@ -129,6 +129,23 @@ COMMON_WEAPON_ABILITIES = {
             CounterEffect(
                 effect_id="perfect_dodge",
                 name="Perfect Dodge",
+            )
+        ]
+    ),
+    "all or nothing": Ability(
+        ability_id="all or nothing",
+        name="All or Nothing",
+        tooltip="Attack 50% faster but lose 1 hp per attack. Must be equipped on the action bar.",
+        cooldown=600,
+        range=1,
+        target_type="enemy",
+        effects=[
+            DamageEffect(
+                base_dmg=1,
+                scaling_stat="st",
+                scaling=0,
+                dmg_type=["physical"],
+                bonus_func=all_or_nothing_bonus
             )
         ]
     )

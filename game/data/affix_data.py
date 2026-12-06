@@ -44,6 +44,36 @@ GREEN_AFFIXES = {
             item_type=["weapon", "armor"],
             rarity="green"
         ),
+        "of_big_critties": Affix(
+            name="of Big Critties",
+            affix_type="suffix",
+            affix_stats={"cr": 3, "cd": 10},
+            ac=1,
+            min_dmg=random.choice([0, 1, 2]),
+            max_dmg=random.choice([1, 2, 3]),
+            item_type=["weapon", "armor"],
+            rarity="green"
+        ),
+        "of thickness": Affix(
+            name="of Thickness",
+            affix_type="suffix",
+            affix_stats={"max_hp": 5},
+            ac=3,
+            min_dmg=random.choice([0, 1, 2]),
+            max_dmg=random.choice([1, 2, 3]),
+            item_type=["armor"],
+            rarity="green"
+        ),
+        "of grizzly hands": Affix(
+            name="of Grizzly Hands",
+            affix_type="suffix",
+            affix_stats={"max_hp": 10, "st": 3},
+            ac=0,
+            min_dmg=random.choice([0, 1, 2]),
+            max_dmg=random.choice([1, 2, 3]),
+            item_type=["weapon"],
+            rarity="green"
+        ),
         "sharp": Affix(
             name="Sharp",
             affix_type="prefix",
@@ -68,6 +98,36 @@ GREEN_AFFIXES = {
             name="Genius's",
             affix_type="prefix",
             affix_stats={"mp": 5},
+            ac=0,
+            min_dmg=random.choice([0, 1, 2]),
+            max_dmg=random.choice([1, 2, 3]),
+            item_type=["weapon", "armor"],
+            rarity="green"
+        ),
+        "slippery": Affix(
+            name="Slippery",
+            affix_type="prefix",
+            affix_stats={"ev": 3},
+            ac=0,
+            min_dmg=random.choice([0, 1, 2]),
+            max_dmg=random.choice([1, 2, 3]),
+            item_type=["weapon", "armor"],
+            rarity="green"
+        ),
+        "meatwall's": Affix(
+            name="Meatwall's",
+            affix_type="prefix",
+            affix_stats={"max_hp": 25},
+            ac=0,
+            min_dmg=random.choice([0, 1, 2]),
+            max_dmg=random.choice([1, 2, 3]),
+            item_type=["armor"],
+            rarity="green"
+        ),
+        "troll's": Affix(
+            name="Troll's",
+            affix_type="prefix",
+            affix_stats={"hp_rr": 0.5, "hp_ra": 3},
             ac=0,
             min_dmg=random.choice([0, 1, 2]),
             max_dmg=random.choice([1, 2, 3]),

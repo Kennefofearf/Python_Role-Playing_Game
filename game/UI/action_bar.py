@@ -1,6 +1,7 @@
 import curses
 import time
 from data.weapons_abilities_data import COMMON_WEAPON_ABILITIES
+from systems.combat.abilities.auras import AURA_ABILITIES
 from UI.colors import UNAVAILABLE
 
 
@@ -26,7 +27,16 @@ def draw_action_bar(action_bar, player):
     col = 2
 
     for slot, ability_id in player.ability_slots.items():
-        if ability_id is not None:
+        if ability_id in AURA_ABILITIES:
+            name = AURA_ABILITIES[ability_id]
+
+            if not player.has_equipped_ability(ability_id):
+                action_bar.addstr(1, col, f"{slot}: {name}", curses.color_pair(UNAVAILABLE))
+
+            else:
+                action_bar.addstr(1, col, f"{slot}: {name}")
+
+        elif ability_id is not None:
             ability = COMMON_WEAPON_ABILITIES[ability_id]
 
             if not player.has_equipped_ability(ability_id):

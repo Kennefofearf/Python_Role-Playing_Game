@@ -1,8 +1,9 @@
 import random
+import curses
 
 from systems.items.loot_generator import roll_item_drop
 from systems.combat.abilities.xp_passives import get_bonus_xp
-from systems.combat.abilities.auras import berserk_aura_bonus
+from systems.combat.abilities.auras import get_passive_bonus
 from modules.item_module import Item
 from UI.colors import get_rarity_color
 import time
@@ -19,7 +20,9 @@ def player_auto_attack_logic(player, add_log_messages, combat_messages):
 
     target = player.target
 
-    attack_cooldown = player.attack_cooldown * berserk_aura_bonus(player)
+    cooldown_bonus = get_passive_bonus(player, "attack_cooldown")
+
+    attack_cooldown = player.attack_cooldown * (1 + cooldown_bonus)
 
     if target is None:
         return
@@ -54,13 +57,15 @@ def player_auto_attack_logic(player, add_log_messages, combat_messages):
 
             if is_crit:
                 dmg *= 1 + (player.crit_dmg * 0.01)
+                curses.flash()
 
             dmg = max(0, round(dmg))
 
             target.take_dmg(dmg)
             player.last_attack_time = now
 
-            if berserk_aura_bonus(player) == 0.5:
+            if (player.has_equipped_ability("berserk aura")
+                and "berserk aura" in player.ability_slots.values()):
                 player.take_dmg(1)
 
             if is_crit:

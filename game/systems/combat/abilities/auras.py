@@ -13,7 +13,7 @@ def berserk_aura_bonus(user):
     if (user.has_equipped_ability("berserk aura")
     and "berserk aura" in user.ability_slots.values()):
 
-        return 0.5
+        return -0.5
 
     return 1.0
 
@@ -22,6 +22,7 @@ AURA_EFFECTS = {
     "st": [aura_of_strength_bonus],
     "df": [],
     "max_hp": [],
+    "attack_cooldown": [berserk_aura_bonus]
 }
 
 def get_passive_bonus(user, stat):
@@ -31,3 +32,9 @@ def get_passive_bonus(user, stat):
         bonus += effect(user)
 
     return bonus
+
+
+AURA_ABILITIES = {
+    "aura of strength": "Aura of Strength",
+    "berserk aura": "Berserk Aura",
+}

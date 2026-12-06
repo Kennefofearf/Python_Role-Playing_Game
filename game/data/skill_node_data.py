@@ -578,7 +578,7 @@ CAPSTONE_NODES = {
                 max_points=1,
                 stats={"max_hp": 0},
                 requires=[],
-                unlocks=[],
+                unlocks=["berserk aura"],
                 skill_tags=["weapon", "armor"]
             ),
     },

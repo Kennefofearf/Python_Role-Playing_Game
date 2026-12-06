@@ -430,7 +430,127 @@ BLUE_NODES = {
                 requires=[],
                 unlocks=[],
                 skill_tags=["weapon", "armor"]
-            )
+            ),
+            "veteran": Node(
+                name="Veteran",
+                tooltip="Combat veterans are notoriously tough.",
+                points=0,
+                max_points=3,
+                stats={"max_hp": 15},
+                requires=[],
+                unlocks=[],
+                skill_tags=["weapon", "armor"]
+            ),
+            "Self Surgery": Node(
+                name="self surgery",
+                tooltip="You can stitch your own wounds.",
+                points=0,
+                max_points=3,
+                stats={"hp_rr": 0.3},
+                requires=[],
+                unlocks=[],
+                skill_tags=["weapon", "armor"]
+            ),
+            "Armored": Node(
+                name="armored",
+                tooltip="You are well versed in armor.",
+                points=0,
+                max_points=3,
+                stats={"df": 2},
+                requires=[],
+                unlocks=[],
+                skill_tags=["armor"]
+            ),
+            "Regen Dump": Node(
+                name="regen dump",
+                tooltip="For when you're floating too many skill points.",
+                points=0,
+                max_points=50,
+                stats={"hp_rr": 0.05},
+                requires=[],
+                unlocks=[],
+                skill_tags=["weapon", "armor"]
+            ),
+            "Easily Cured": Node(
+                name="easily cured",
+                tooltip="Medicine works fast in your body.",
+                points=0,
+                max_points=3,
+                stats={"hp_ra": 5},
+                requires=[],
+                unlocks=[],
+                skill_tags=["weapon", "armor"]
+            ),
+            "well prepared": Node(
+                name="well prepared",
+                tooltip="Danger never gets a jump on you.",
+                points=0,
+                max_points=3,
+                stats={"max_hp": 9, "df": 1},
+                requires=[],
+                unlocks=[],
+                skill_tags=["weapon", "armor"]
+            ),
+            "smitty": Node(
+                name="Smitty",
+                tooltip="You're number 1.",
+                points=0,
+                max_points=1,
+                stats={"max_hp": 1, "st": 1, "df": 1, "mp": 1, "ev": 1, "cr": 1, "cd": 1, "hp_ra": 1},
+                requires=[],
+                unlocks=[],
+                skill_tags=["weapon", "armor"]
+            ),
+            "happy accident": Node(
+                name="Happy Accident",
+                tooltip="You didn't mean to do that much damage. So make something positive from it.",
+                points=0,
+                max_points=3,
+                stats={"cd": 10},
+                requires=[],
+                unlocks=[],
+                skill_tags=["weapon", "armor"]
+            ),
+            "quarantine": Node(
+                name="Quarantine",
+                tooltip="You're extremely vulnerable during the healing process.",
+                points=0,
+                max_points=1,
+                stats={"st": -100, "df": -100, "ev": -100, "hp_rr": 8},
+                requires=[],
+                unlocks=[],
+                skill_tags=["weapon", "armor"]
+            ),
+            "bash ii": Node(
+                name="Bash II",
+                tooltip="Bash the target with the hilt of your weapon for base 80 damage.",
+                points=0,
+                max_points=1,
+                stats={},
+                requires=[],
+                unlocks=["bash ii"],
+                skill_tags=["weapon"]
+            ),
+            "gash ii": Node(
+                name="Gash II",
+                tooltip="Give the target a deep cut. Dealing 100 damage over 10 seconds.",
+                points=0,
+                max_points=1,
+                stats={},
+                requires=[],
+                unlocks=["gash ii"],
+                skill_tags=["weapon"]
+            ),
+            "quick hit ii": Node(
+                name="Quick Hit II",
+                tooltip="Hit the target quickly for 15 damage, 30% chance to not trigger its cooldown.",
+                points=0,
+                max_points=1,
+                stats={},
+                requires=[],
+                unlocks=["quick hit ii"],
+                skill_tags=["weapon"]
+            ),
 }
 
 YELLOW_NODES = {

@@ -1,3 +1,5 @@
+import random
+
 from data.weapons_abilities_data import COMMON_WEAPON_ABILITIES
 from modules.effect_module import DamageEffect, DotEffect, StunEffect, ActiveDot, MovementEffect, CounterEffect
 
@@ -119,10 +121,15 @@ def use_ability(user, target, ability_id, now, game_map, enemies,
                     combat_messages.append([(f"{target.name} ", 1), ("catches ", 0),
                                             (f"{user.name}", 2), ("'s dodge attempt!", 0)])
                     combat_messages.append([(f"{target.name} ", 1), ("++CRUSHES++ ", 0),
-                                            (f"{user.name} ", 2), ("for ", 0), (f"{p_dmg}!!!", 1)])
+                                         (f"{user.name} ", 2), ("for ", 0), (f"{p_dmg}!!!", 1)])
+    roll = random.randint(1, 10)
+    cooldown = ability.cooldown
 
+    if ability_id == "quick hit ii":
+        if roll <= 3:
+            cooldown = 0
 
-    user.cooldowns[ability_id] = now + ability.cooldown
+    user.cooldowns[ability_id] = now + cooldown
 
     return True, "ok"
 

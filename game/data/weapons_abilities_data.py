@@ -148,5 +148,61 @@ COMMON_WEAPON_ABILITIES = {
                 bonus_func=all_or_nothing_bonus
             )
         ]
-    )
+    ),
+    "gash ii": Ability(
+        ability_id="gash ii",
+        name="Gash II",
+        tooltip="Give the target a deep cut that bleeds 10 damage/1 secs for 10 seconds.",
+        cooldown=16,
+        range=1,
+        target_type="enemy",
+        effects=[
+            DamageEffect(
+                base_dmg=25,
+                scaling_stat="st",
+                scaling=0.1,
+                dmg_type=["physical", "slash"]
+            ),
+            DotEffect(
+                effect_id="bleed",
+                name="bleed_gash",
+                verb=f"bleeds for",
+                damage=10,
+                interval=1.0,
+                duration=10.0
+            )
+        ]
+    ),
+    "bash ii": Ability(
+        ability_id="bash ii",
+        name="Bash II",
+        tooltip="Hit the target with the hilt of your weapon for 80 damage.",
+        cooldown=10,
+        range=1,
+        target_type="enemy",
+        effects=[
+            DamageEffect(
+                base_dmg=80,
+                scaling_stat="st",
+                scaling=0.1,
+                dmg_type=["physical", "blunt"]
+            )
+        ]
+    ),
+    "quick hit ii": Ability(
+        ability_id="quick hit ii",
+        name="Quick Hit II",
+        tooltip="Hit the target quickly for 15 damage, 30% chance to not trigger its cooldown.",
+        cooldown=3,
+        range=1,
+        target_type="enemy",
+        effects=[
+            DamageEffect(
+                base_dmg=15,
+                scaling_stat="evasion",
+                scaling=0.2,
+                dmg_type=["physical"]
+            )
+        ]
+    ),
 }

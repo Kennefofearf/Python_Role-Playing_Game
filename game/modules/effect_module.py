@@ -42,7 +42,7 @@ class CounterEffect:
         bonus_dmg, bonus_dmg_taken = dodge_result(self.effect_id, user, target, now)
 
         target_dmg_received = (random.randint((user.weapon.min_dmg + user.st),
-                       (user.weapon.max_dmg + user.st))) - target.df * bonus_dmg
+                       (user.weapon.max_dmg + user.st)) - target.df) * bonus_dmg
         user_dmg_received = (target.st - user.df) * bonus_dmg_taken
 
         target.take_dmg(target_dmg_received)

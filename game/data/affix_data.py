@@ -166,6 +166,36 @@ BLUE_AFFIXES = {
             max_dmg=random.choice([4, 5, 6]),
             item_type=["weapon", "armor"],
             rarity="blue"
+    ),
+    "of_the_knight_council": Affix(
+            name="of the Knight Council",
+            affix_type="suffix",
+            affix_stats={"df": 8},
+            ac=6,
+            min_dmg=random.choice([3, 4, 5]),
+            max_dmg=random.choice([4, 5, 6]),
+            item_type=["weapon", "armor"],
+            rarity="blue"
+    ),
+    "of_the_assassin_prince": Affix(
+            name="of the Assassin Prince",
+            affix_type="suffix",
+            affix_stats={"st": 8, "ev": 6},
+            ac=0,
+            min_dmg=random.choice([3, 4, 5]),
+            max_dmg=random.choice([4, 5, 6]),
+            item_type=["weapon", "armor"],
+            rarity="blue"
+    ),
+    "of_the_children_of_scales": Affix(
+            name="of the Children of Scales",
+            affix_type="suffix",
+            affix_stats={"max_hp": 55, "st": 4, "df": 5},
+            ac=0,
+            min_dmg=random.choice([3, 4, 5]),
+            max_dmg=random.choice([4, 5, 6]),
+            item_type=["weapon", "armor"],
+            rarity="blue"
     )
 }
 

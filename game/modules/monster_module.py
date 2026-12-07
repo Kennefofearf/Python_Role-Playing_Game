@@ -34,6 +34,7 @@ class Monster:
         self.last_attack_time = 0
         self.is_attacking = False
         self.damaged = False
+        self.death_processed = False
         self.active_effects = []
         self.ey = 0
         self.ex = 0
@@ -116,6 +117,7 @@ class Monster:
     def respawn_timer(self, player):
         if not self.alive and self.respawn_delay is not None and time.monotonic() >= self.respawn_delay:
             self.alive = True
+            self.death_processed = False
             self.hp = self.max_hp
             self.respawn_delay = None
             self.position = self.home_position

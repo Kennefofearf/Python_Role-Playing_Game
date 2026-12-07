@@ -5,17 +5,22 @@ from UI.colors import RED
 def create_enemy_window(stdscr):
     screen_h, screen_w = stdscr.getmaxyx()
 
-    win_h, win_w = 6, 50
+    win_h, win_w = 7, 72
 
-    start_y, start_x = 1, (screen_w - win_w) // 2
+    start_y, start_x = 0, (screen_w - win_w) // 2
     target_window = curses.newwin(win_h, win_w, start_y, start_x)
+
+    target_window.erase()
+    target_window.border(ord("#"), ord("#"), ord("#"), ord("#"), ord("O"), ord("O"), ord("O"), ord("O"))
+
+    target_window.refresh()
 
     return target_window
 
 
 def draw_enemy_window(enemy_window, selected):
     enemy_window.erase()
-    enemy_window.box()
+    enemy_window.border(ord("#"), ord("#"), ord("#"), ord("#"), ord("O"), ord("O"), ord("O"), ord("O"))
 
     win_h, win_w = enemy_window.getmaxyx()
 
@@ -39,5 +44,5 @@ def draw_enemy_window(enemy_window, selected):
         enemy_window.refresh()
     else:
         enemy_window.erase()
-        enemy_window.box()
+        enemy_window.border(ord("#"), ord("#"), ord("#"), ord("#"), ord("O"), ord("O"), ord("O"), ord("O"))
         enemy_window.refresh()

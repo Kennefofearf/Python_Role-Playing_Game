@@ -5,10 +5,10 @@ def create_combat_log_windows(stdscr):
     screen_h, screen_w = stdscr.getmaxyx()
 
     outer_h = 10
-    outer_w = max(30, int(screen_w * 0.55))
+    outer_w = 80
 
     y = (screen_h - outer_h) - 1
-    x = 22
+    x = 2
     outer_log_window = curses.newwin(outer_h, outer_w, y, x)
     outer_log_window.refresh()
 

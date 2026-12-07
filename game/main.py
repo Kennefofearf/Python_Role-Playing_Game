@@ -3,14 +3,14 @@ import time
 import os
 
 from UI.title_screen import title_screen
-from modules.gem_module import StrGem, DefGem, HPGem, EvaGem, ReGem
 from systems.combat.ability_logic import use_ability, update_active_effects, update_cooldowns
 from curses import wrapper
-from systems.combat.combat import player_auto_attack_logic, enemy_auto_attack_logic
+from systems.combat.combat import player_auto_attack_logic, enemy_auto_attack_logic, enemy_death_handler
 from UI.inventory_screen import open_inventory_window
 from UI.enemy_window import draw_enemy_window, create_enemy_window
-from UI.player_window import \
-    create_player_window, draw_player_window, create_gear_progress_window, draw_gear_progress_window
+from UI.character_sheet import draw_character_sheet, create_character_sheet
+from UI.player_window import create_gear_progress_window, draw_gear_progress_window
+from UI.xp_bar import draw_xp_bar, create_xp_bar
 from systems.player_persistence.character_creator import create_player_character
 from UI.character_select_screen import character_select_screen
 from systems.player_persistence.load_character import load_character
@@ -20,11 +20,9 @@ from UI.colors import init_colors, RED_BG, RED, BLUE, GREEN, YELLOW, CYAN, MAGEN
 from UI.combat_log import create_combat_log_windows, draw_log, handle_scroll_log
 from UI.action_bar import create_action_bar, draw_action_bar
 from UI.create_game_windows import create_game_windows
-from UI.character_sheet import show_character_sheet
 from UI.map_editor import map_editor
 from modules.player_module import Player
 from modules.camera_module import Camera
-from modules.effect_module import ActiveStun
 from systems.player_persistence.save_character import player_to_dict
 from systems.player_persistence.player_to_json import player_dict_to_json
 from systems.maps.map_system import display_xp_map
@@ -161,7 +159,12 @@ def world_event_logic(player, py, px, stdscr, combat_messages, inner, scroll_off
 
         update_active_effects(e, now, combat_messages)
 
+        if not e.alive and not e.death_processed:
+            enemy_death_handler(player, e, add_log_messages, combat_messages)
+            e.death_processed = True
+
         e.respawn_timer(player)
+
         if not e.alive:
             continue
 
@@ -259,11 +262,13 @@ def gamestart(stdscr, player):
     stdscr.border(ord("#"), ord("#"), ord("#"), ord("#"), ord("O"), ord("O"), ord("O"), ord("O"))
     stdscr.refresh()
 
-    player_window = create_player_window(stdscr)
     gear_progress_window = create_gear_progress_window(stdscr)
     action_bar = create_action_bar(stdscr)
+    xp_bar = create_xp_bar(stdscr)
+    player.update_xp_bar()
 
     enemy_window = create_enemy_window(stdscr)
+    character_sheet = create_character_sheet(stdscr)
 
     prev_positions = []
 
@@ -303,15 +308,15 @@ def gamestart(stdscr, player):
         if (y_max, x_max) != (last_y, last_x) or window_too_small:
             (
                 enemy_window,
+                character_sheet,
                 outer,
                 inner,
                 outer_h,
                 outer_w,
-                player_window,
                 gear_progress_window,
                 action_bar,
                 log_height
-            ) = create_game_windows(stdscr)
+            ) = create_game_windows(stdscr, player)
 
             redraw_map = True
             last_y, last_x = y_max, x_max
@@ -344,10 +349,11 @@ def gamestart(stdscr, player):
         last_view = current_view
         redraw_map = False
 
-        draw_player_window(player_window, player)
         draw_gear_progress_window(gear_progress_window, player, draw_ms, refresh_ms)
         draw_action_bar(action_bar, player)
+        draw_xp_bar(xp_bar, player)
 
+        draw_character_sheet(character_sheet, player)
         draw_enemy_window(enemy_window, selected)
 
         player.player_spawn(stdscr, prev_positions, camera, start_y, start_x)
@@ -375,15 +381,14 @@ def gamestart(stdscr, player):
         #     map_editor(stdscr, map_1)
 
         elif key == ord("i"):
-            player_window.clear()
             open_inventory_window(stdscr, player)
             stdscr.touchwin()
             redraw_map = True
 
-        elif key == ord("c"):
-            player_window.clear()
-            show_character_sheet(stdscr, player)
-            redraw_map = True
+        # elif key == ord("c"):
+        #     player_window.clear()
+        #     show_character_sheet(stdscr, player)
+        #     redraw_map = True
 
         # elif key == curses.KEY_RESIZE:
         #     create_game_windows(stdscr)

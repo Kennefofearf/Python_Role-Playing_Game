@@ -15,6 +15,24 @@ def is_adjacent(p1, p2):
     return abs(y1 - y2) + abs(x1 - x2) == 1
 
 
+def enemy_death_handler(player, target, add_log_messages, combat_messages):
+    player.xp_gain(target.xp)
+    add_log_messages(combat_messages, [(f"{target.name} falls! Gained {target.xp} XP!", 2)])
+
+    dropped_item = roll_item_drop(target)
+
+    if dropped_item:
+        if len(player.inventory) >= 20:
+            add_log_messages(combat_messages, [(f"Inventory is full.", 1)])
+        else:
+            player.inventory.append(dropped_item)
+            item_color = get_rarity_color(dropped_item)
+            add_log_messages(combat_messages, [(f"Picked up: ", 0),
+                                                (f"{dropped_item.name}", item_color)])
+    if player.target is target:
+        player.target = None
+
+
 def player_auto_attack_logic(player, add_log_messages, combat_messages):
     equipment = [player.weapon, player.head, player.chest, player.feet]
 
@@ -80,22 +98,6 @@ def player_auto_attack_logic(player, add_log_messages, combat_messages):
                 amount += get_bonus_xp(player)
 
                 Item.gain_item_xp(player.weapon, amount)
-
-        if not target.alive:
-            player.xp_gain(target.xp)
-
-            dropped_item = roll_item_drop(target)
-
-            if dropped_item:
-                if len(player.inventory) >= 20:
-                    add_log_messages(combat_messages, [(f"Inventory is full.", 1)])
-                else:
-                    player.inventory.append(dropped_item)
-                    item_color = get_rarity_color(dropped_item)
-                    add_log_messages(combat_messages, [(f"Picked up: ", 0),
-                                                       (f"{dropped_item.name}", item_color)])
-
-            player.target = None
 
 
 def enemy_auto_attack_logic(enemies, player, add_log_messages, combat_messages):

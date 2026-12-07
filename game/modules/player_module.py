@@ -326,7 +326,8 @@ class Player:
 
     def update_xp_bar(self):
         progress = self.total_req_xp - self.req_xp
-        bar_count = int((progress / self.total_req_xp) * 10)
+        bar_count = int((progress / self.total_req_xp) * 68)
+        bar_count = max(0, min(68, bar_count))
 
         self.xp_bar_text = '=' * bar_count
 

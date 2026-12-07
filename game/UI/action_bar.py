@@ -40,6 +40,7 @@ def draw_action_bar(action_bar, player):
             else:
                 action_bar.addstr(row, col, f"{slot}: {name}")
 
+
         elif ability_id is not None:
             ability = COMMON_WEAPON_ABILITIES[ability_id]
 
@@ -48,15 +49,23 @@ def draw_action_bar(action_bar, player):
             else:
                 cooldown_end = player.cooldowns.get(ability_id, 0)
                 remaining = cooldown_end - time.time()
-
                 if remaining > 0:
-                    action_bar.addstr(row, col, f"{slot}: {remaining:.1f}")
+                    bar_width = 23
+                    progress = remaining / ability.cooldown
+                    cooldown_bar_count = int(progress * bar_width)
+                    cooldown_bar_count = max(0, min(bar_width, cooldown_bar_count))
+
+                    cooldown_bar_text = '=' * cooldown_bar_count
+
+                    action_bar.addstr(row, col, f"{slot}: ["
+                                        f"{cooldown_bar_text:<23}"
+                                        f"] {int(remaining)}")
 
                 else:
                     action_bar.addstr(row, col, f"{slot}: {ability.name}")
         else:
             action_bar.addstr(row, col, f"{slot}: None")
 
-        row += 5
+        row += 3
 
     action_bar.refresh()

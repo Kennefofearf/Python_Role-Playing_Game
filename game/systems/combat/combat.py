@@ -28,7 +28,7 @@ def enemy_death_handler(player, target, add_log_messages, combat_messages):
             player.inventory.append(dropped_item)
             item_color = get_rarity_color(dropped_item)
             add_log_messages(combat_messages, [(f"Picked up: ", 0),
-                                                (f"{dropped_item.name}", item_color)])
+                                                (f"{dropped_item.display_name}", item_color)])
     if player.target is target:
         player.target = None
 

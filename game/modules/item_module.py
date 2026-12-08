@@ -17,10 +17,18 @@ class Item:
         self.lvl = 0
         self.max_lvl = 10
         self.skill_points = 0
+        self.enhancement = 0
         self.skill_tree = {}
         self.unlocked_abilities = []
         self.affixes = []
         self.skill_tags = []
+
+    @property
+    def display_name(self):
+        if self.enhancement > 0:
+            return f"{self.name} +{self.enhancement}"
+
+        return self.name
 
     def has_node(self, node_id):
         for node in self.skill_tree["nodes"].values():

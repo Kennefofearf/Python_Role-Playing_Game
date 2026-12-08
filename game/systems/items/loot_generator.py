@@ -256,6 +256,14 @@ def generate_item_skill_tree(base, layout):
     return nodes
 
 
+def roll_enhancement(target):
+    return random.choices(
+        list(target.enhancement_chances.keys()),
+        weights=list(target.enhancement_chances.values()),
+        k=1
+    )[0]
+
+
 def create_item_instance(base):
     if base["type"] == "weapon":
         return Weapon()
@@ -331,10 +339,17 @@ def roll_item_drop(enemy):
     if random.random() > drop_chance:
         return None
 
-    item_level = getattr(enemy, "level", 1)
+    item_level = getattr(enemy, "lvl", 1)
 
     base_id = random.choice(list(EQUIPMENT.keys()))
 
-    return generate_item(base_id, item_level)
+    item = generate_item(base_id, item_level)
+
+    enhancement = roll_enhancement(enemy)
+
+    item.enhancement = enhancement
+    item.skill_points += enhancement
+
+    return item
 
 

@@ -77,7 +77,7 @@ def open_inventory_window(stdscr, player):
 
         for item in inventory:
 
-            display_name = item.name
+            display_name = item.display_name
 
             if item == player.weapon:
                 display_name = "* " + display_name
@@ -136,7 +136,7 @@ def open_inventory_window(stdscr, player):
 
             row = 1
 
-            row = add_wrapped_text(item_description_window, row, detail_x, selected_item.name, max_width,
+            row = add_wrapped_text(item_description_window, row, detail_x, selected_item.display_name, max_width,
                                    curses.color_pair(item_color))
 
             row += 1

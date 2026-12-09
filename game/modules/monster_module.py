@@ -32,6 +32,7 @@ class Monster:
         self.respawn_delay = respawn_delay
         self.respawn_seconds = 120
         self.attack_cooldown = attack_cooldown
+        self.damage_flash_until = 0.0
         self.last_attack_time = 0
         self.is_attacking = False
         self.damaged = False

@@ -1,7 +1,11 @@
+import curses
 import random
+import time
+
 from modules.item_module import Item
 from data.skill_node_data import COMMON_NODES, CAPSTONE_NODES, NODE_POOLS
 from systems.combat.abilities.auras import get_passive_bonus
+from UI.visual_effects import get_entity_color
 
 
 class Player:
@@ -25,6 +29,7 @@ class Player:
 
         # combat
 
+        self.damage_flash_until = 0.0
         self.attack_cooldown = 1.0
         self.weapon_dmg = [0, 0]
         self.damaged = False
@@ -314,6 +319,9 @@ class Player:
         return self.position[0] + py, self.position[1] - px
 
     def take_dmg(self, dmg):
+        if dmg > 0:
+            self.damage_flash_until = time.monotonic() + 0.15
+
         if dmg <= 0:
             dmg = 0
 
@@ -365,5 +373,8 @@ class Player:
         screen_y, screen_x = camera.world_to_screen(self.position[0], self.position[1], start_y, start_x)
 
         if (start_y <= screen_y < start_y + camera.height and start_x <= screen_x < start_x + camera.width):
-            stdscr.addch(screen_y, screen_x, self.icon)
+
+            color = get_entity_color(self, curses.A_NORMAL)
+
+            stdscr.addch(screen_y, screen_x, self.icon, color)
             prev_positions.append((screen_y, screen_x))

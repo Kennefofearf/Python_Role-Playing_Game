@@ -1,3 +1,6 @@
+from UI.visual_effects import screen_flash
+
+
 def perfect_dodge_bonus(user, target, now):
     take_extra_dmg = 0
     bonus_dodge_dmg = 0
@@ -5,6 +8,7 @@ def perfect_dodge_bonus(user, target, now):
 
     if elapsed <= target.attack_cooldown:
         if elapsed >= target.attack_cooldown * 0.95:
+            screen_flash(0.15)
             bonus_dodge_dmg = 6 + round(10 * (user.base_evasion / 5))
 
             return bonus_dodge_dmg, take_extra_dmg
@@ -30,7 +34,7 @@ GUARD_ABILITIES = {
 def dodge_result(effect_id, user, target, now):
 
     if effect_id in GUARD_ABILITIES:
-        dodge_res_func = GUARD_ABILITIES.get(effect_id)
+        dodge_res_func = GUARD_ABILITIES[effect_id]
     else:
         return 0, 0
 

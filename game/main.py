@@ -21,6 +21,7 @@ from UI.combat_log import create_combat_log_windows, draw_log, handle_scroll_log
 from UI.action_bar import create_action_bar, draw_action_bar
 from UI.create_game_windows import create_game_windows
 from UI.map_editor import map_editor
+from UI.visual_effects import update_visual_effects, get_entity_color
 from modules.player_module import Player
 from modules.camera_module import Camera
 from systems.player_persistence.save_character import player_to_dict
@@ -121,6 +122,8 @@ def draw_enemies(stdscr, enemies, selected, prev_positions, camera, start_y, sta
             attr = curses.color_pair(1)
         else:
             attr = curses.A_NORMAL
+
+        attr = get_entity_color(enemy, attr)
 
         stdscr.addch(screen_y, screen_x, enemy.icon, attr)
         prev_positions.append((screen_y, screen_x))
@@ -294,6 +297,7 @@ def gamestart(stdscr, player):
     refresh_ms = 0.0
 
     while True:
+        update_visual_effects()
         y_max, x_max = stdscr.getmaxyx()
 
         if y_max < MIN_HEIGHT or x_max < MIN_WIDTH:

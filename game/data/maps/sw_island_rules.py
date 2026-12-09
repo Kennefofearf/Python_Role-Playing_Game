@@ -81,6 +81,14 @@ def ant_colony_random_spawn():
     else:
         return "ae"
 
+def ant_colony_random_elite_spawn():
+    rand_mon = random.randint(0, 2)
+
+    if rand_mon == 1:
+        return "rsa"
+    else:
+        return "rwa"
+
 
 def forest_random_spawn():
     rand_mon = random.randint(0, 9)
@@ -271,54 +279,54 @@ def get_enemy_spawns():
         (ant_colony_random_spawn(), 2, 208, 20, 2),
         # Ant Colony (Long Section)
         ("ae", 2, 204, 0, 2),
-        (ant_colony_random_spawn(), 15, 205, 20, 2),
-        (ant_colony_random_spawn(), 34, 204, 20, 2),
-        ("ae", 48, 201, 0, 2),
-        (ant_colony_random_spawn(), 26, 202, 20, 2),
-        (ant_colony_random_spawn(), 6, 201, 20, 2),
-        ("ae", 2, 198, 0, 2),
-        (ant_colony_random_spawn(), 11, 199, 20, 2),
-        (ant_colony_random_spawn(), 23, 198, 20, 2),
-        (ant_colony_random_spawn(), 39, 199, 20, 2),
-        ("ae", 48, 199, 0, 2),
-        (ant_colony_random_spawn(), 47, 186, 20, 2),
-        (ant_colony_random_spawn(), 44, 186, 20, 2),
-        (ant_colony_random_spawn(), 41, 186, 20, 2),
-        (ant_colony_random_spawn(), 38, 186, 20, 2),
-        (ant_colony_random_spawn(), 35, 186, 20, 2),
-        (ant_colony_random_spawn(), 32, 186, 20, 2),
-        (ant_colony_random_spawn(), 18, 196, 20, 2),
-        (ant_colony_random_spawn(), 10, 192, 20, 2),
-        (ant_colony_random_spawn(), 29, 186, 20, 2),
-        (ant_colony_random_spawn(), 23, 190, 20, 2),
-        ("ae", 21, 190,  0, 2),
-        ("ae", 2, 186, 0, 2),
-        ("ae", 18, 172, 0, 2),
-        (ant_colony_random_spawn(), 9, 184, 20, 2),
-        (ant_colony_random_spawn(), 6, 177, 20, 2),
-        ("ae", 10, 177, 0, 2),
-        ("ae", 10, 178, 0, 2),
-        ("ae", 24, 174, 0, 2),
-        (ant_colony_random_spawn(), 5, 175, 20, 2),
-        (ant_colony_random_spawn(), 15, 172, 20, 2),
-        ("ae", 26, 175, 0, 2),
-        (ant_colony_random_spawn(), 48, 173, 20, 2),
-        ("ae", 29, 168, 0, 2),
-        (ant_colony_random_spawn(), 48, 169, 20, 2),
-        (ant_colony_random_spawn(), 20, 169, 20, 2),
-        (ant_colony_random_spawn(), 9, 165, 20, 2),
-        (ant_colony_random_spawn(), 32, 166, 20, 2),
-        (ant_colony_random_spawn(), 48, 163, 20, 2),
-        (ant_colony_random_spawn(), 22, 162, 20, 2),
-        (ant_colony_random_spawn(), 22, 160, 20, 2),
-        (ant_colony_random_spawn(), 48, 156, 20, 2),
-        ("ae", 47, 149, 0, 2),
-        (ant_colony_random_spawn(), 18, 157, 20, 2),
-        (ant_colony_random_spawn(), 8, 149, 20, 2),
-        (ant_colony_random_spawn(), 17, 148, 20, 2),
-        (ant_colony_random_spawn(), 23, 154, 20, 2),
-        ("ae", 20, 143, 0, 2),
-        ("ae", 21, 143, 0, 2),
+        (ant_colony_random_elite_spawn(), 15, 205, 20, 2),
+        (ant_colony_random_elite_spawn(), 34, 204, 20, 2),
+        ("rga", 48, 201, 0, 2),
+        (ant_colony_random_elite_spawn(), 26, 202, 20, 2),
+        (ant_colony_random_elite_spawn(), 6, 201, 20, 2),
+        ("rga", 2, 198, 0, 2),
+        (ant_colony_random_elite_spawn(), 11, 199, 20, 2),
+        (ant_colony_random_elite_spawn(), 23, 198, 20, 2),
+        (ant_colony_random_elite_spawn(), 39, 199, 20, 2),
+        ("rga", 48, 199, 0, 2),
+        (ant_colony_random_elite_spawn(), 47, 186, 20, 2),
+        (ant_colony_random_elite_spawn(), 44, 186, 20, 2),
+        (ant_colony_random_elite_spawn(), 41, 186, 20, 2),
+        (ant_colony_random_elite_spawn(), 38, 186, 20, 2),
+        (ant_colony_random_elite_spawn(), 35, 186, 20, 2),
+        (ant_colony_random_elite_spawn(), 32, 186, 20, 2),
+        (ant_colony_random_elite_spawn(), 18, 196, 20, 2),
+        (ant_colony_random_elite_spawn(), 10, 192, 20, 2),
+        (ant_colony_random_elite_spawn(), 29, 186, 20, 2),
+        (ant_colony_random_elite_spawn(), 23, 190, 20, 2),
+        ("rga", 21, 190,  0, 2),
+        ("rga", 2, 186, 0, 2),
+        ("rga", 18, 172, 0, 2),
+        (ant_colony_random_elite_spawn(), 9, 184, 20, 2),
+        (ant_colony_random_elite_spawn(), 6, 177, 20, 2),
+        ("rga", 10, 177, 0, 2),
+        ("rga", 10, 178, 0, 2),
+        ("rga", 24, 174, 0, 2),
+        (ant_colony_random_elite_spawn(), 5, 175, 20, 2),
+        (ant_colony_random_elite_spawn(), 15, 172, 20, 2),
+        ("rga", 26, 175, 0, 2),
+        (ant_colony_random_elite_spawn(), 48, 173, 20, 2),
+        ("rga", 29, 168, 0, 2),
+        (ant_colony_random_elite_spawn(), 48, 169, 20, 2),
+        (ant_colony_random_elite_spawn(), 20, 169, 20, 2),
+        (ant_colony_random_elite_spawn(), 9, 165, 20, 2),
+        (ant_colony_random_elite_spawn(), 32, 166, 20, 2),
+        (ant_colony_random_elite_spawn(), 48, 163, 20, 2),
+        (ant_colony_random_elite_spawn(), 22, 162, 20, 2),
+        (ant_colony_random_elite_spawn(), 22, 160, 20, 2),
+        (ant_colony_random_elite_spawn(), 48, 156, 20, 2),
+        ("rga", 47, 149, 0, 2),
+        (ant_colony_random_elite_spawn(), 18, 157, 20, 2),
+        (ant_colony_random_elite_spawn(), 8, 149, 20, 2),
+        (ant_colony_random_elite_spawn(), 17, 148, 20, 2),
+        (ant_colony_random_elite_spawn(), 23, 154, 20, 2),
+        ("rga", 20, 143, 0, 2),
+        ("rga", 21, 143, 0, 2),
 
         # Forest
         (forest_random_spawn(), 13, 346, 10, 6),
@@ -410,7 +418,9 @@ def get_enemy_spawns():
         # Rakarz
         ("rkz", 287, 311, 800, 10),
         # Kobold Chief
-        ("kc", 166, 565, 0, 2)
+        ("kc", 166, 565, 0, 2),
+        # Ant Queen
+        ("aq", 31, 116, 0, 2)
     ]
 
 

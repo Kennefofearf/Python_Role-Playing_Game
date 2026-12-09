@@ -115,6 +115,9 @@ class Monster:
     def take_dmg(self, dmg):
         self.hp -= dmg
         self.damaged = True
+        if dmg > 0:
+            self.damage_flash_until = time.monotonic() + 0.15
+
         if self.hp <= 0:
             self.hp = 0
             self.respawn_delay = time.monotonic() + self.respawn_seconds

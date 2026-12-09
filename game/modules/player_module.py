@@ -2,6 +2,7 @@ import curses
 import random
 import time
 
+from UI.colors import RED_BG
 from modules.item_module import Item
 from data.skill_node_data import COMMON_NODES, CAPSTONE_NODES, NODE_POOLS
 from systems.combat.abilities.auras import get_passive_bonus
@@ -319,14 +320,14 @@ class Player:
         return self.position[0] + py, self.position[1] - px
 
     def take_dmg(self, dmg):
+        if dmg <= 0:
+            dmg = 0
+        self._hp -= dmg
+        self.damaged = True
+
         if dmg > 0:
             self.damage_flash_until = time.monotonic() + 0.15
 
-        if dmg <= 0:
-            dmg = 0
-
-        self._hp -= dmg
-        self.damaged = True
         if self._hp <= 0:
             self._hp = 0
 

@@ -8,7 +8,7 @@ def perfect_dodge_bonus(user, target, now):
 
     if elapsed <= target.attack_cooldown:
         if elapsed >= target.attack_cooldown * 0.95:
-            screen_flash(0.15)
+            screen_flash(0.5)
             bonus_dodge_dmg = 6 + round(10 * (user.base_evasion / 5))
 
             return bonus_dodge_dmg, take_extra_dmg

@@ -62,13 +62,14 @@ LAYOUTS = {
         },
         {
             "slots": [
-                (5, 9), None, None,
+                (5, 9), None, (5, 15),
                 (12, 9), (12, 17), (12, 25),
                 None, (19, 17), None
             ],
             "capstone_slot": 7,
             "connections": [
                 (0, 3),
+                (2, 5),
                 (3, 4),
                 (4, 5),
                 (4, 7)

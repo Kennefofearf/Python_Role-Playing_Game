@@ -256,21 +256,21 @@ class Player:
         bonus_dmg = 0
 
         for item in [self.weapon, self.head, self.chest, self.feet]:
-            if not item:
+            if item is None:
                 continue
 
-        for node in item.skill_tree["nodes"].values():
-            if node["points"] > 0:
+            for node in item.skill_tree["nodes"].values():
+                if node["points"] > 0:
 
-                if node["node_type"] == "capstone":
-                    node_pool = CAPSTONE_NODES[node["capstone_rarity"]]
-                    node_data = node_pool[node["node_id"]]
-                else:
-                    node_pool = NODE_POOLS[node["node_rarity"]]
-                    node_data = node_pool[node["node_id"]]
+                    if node["node_type"] == "capstone":
+                        node_pool = CAPSTONE_NODES[node["capstone_rarity"]]
+                        node_data = node_pool[node["node_id"]]
+                    else:
+                        node_pool = NODE_POOLS[node["node_rarity"]]
+                        node_data = node_pool[node["node_id"]]
 
-                bonus_dmg += (node_data.damage_modifiers.get(species, 0)
-                                + node_data.damage_modifiers.get("all", 0)) * node["points"]
+                    bonus_dmg += (node_data.damage_modifiers.get(species, 0)
+                                    + node_data.damage_modifiers.get("all", 0)) * node["points"]
 
         return bonus_dmg
 

@@ -165,7 +165,7 @@ class AntWorker(Monster):
 
 
 class AntElite(Monster):
-    def __init__(self, name="-[Elite Ant]-", icon="A", lvl=12, max_hp=1000, hp=1000, st=25, df=10, ac=0, mp=0,
+    def __init__(self, name="-[Elite Ant]-", icon="A", lvl=12, max_hp=1000, hp=1000, st=35, df=10, ac=0, mp=0,
                  evasion=1, crit_rate=0, crit_dmg=0, hp_rr=15, hp_ra=10, species="insect",
                  xp=50, enhancement_chances=None):
         super().__init__(name, icon, lvl, max_hp, hp, st, df, ac, mp, evasion, crit_rate, crit_dmg, hp_rr, hp_ra,
@@ -175,7 +175,7 @@ class AntElite(Monster):
 
 
 class RoyalScoutAnt(Monster):
-    def __init__(self, name="-[Royal Scout Ant]-", icon="A", lvl=18, max_hp=2500, hp=2500, st=32, df=12, ac=0, mp=0,
+    def __init__(self, name="-[Royal Scout Ant]-", icon="A", lvl=18, max_hp=1500, hp=1500, st=32, df=12, ac=0, mp=0,
                  evasion=5, crit_rate=5, crit_dmg=50, hp_rr=10, hp_ra=30, species="insect",
                  xp=62, enhancement_chances=None):
         super().__init__(name, icon, lvl, max_hp, hp, st, df, ac, mp, evasion, crit_rate, crit_dmg, hp_rr, hp_ra,
@@ -185,7 +185,7 @@ class RoyalScoutAnt(Monster):
 
 
 class RoyalWarriorAnt(Monster):
-    def __init__(self, name="-[Royal Warrior Ant]-", icon="A", lvl=20, max_hp=4000, hp=4000, st=40, df=16, ac=0, mp=0,
+    def __init__(self, name="-[Royal Warrior Ant]-", icon="A", lvl=20, max_hp=2000, hp=2000, st=40, df=16, ac=0, mp=0,
                  evasion=5, crit_rate=5, crit_dmg=50, hp_rr=10, hp_ra=50, species="insect",
                  xp=75, enhancement_chances=None):
         super().__init__(name, icon, lvl, max_hp, hp, st, df, ac, mp, evasion, crit_rate, crit_dmg, hp_rr, hp_ra,
@@ -195,7 +195,7 @@ class RoyalWarriorAnt(Monster):
 
 
 class RoyalGuardAnt(Monster):
-    def __init__(self, name="-[Royal Guard Ant]-", icon="A", lvl=23, max_hp=5500, hp=5500, st=65, df=25, ac=0, mp=0,
+    def __init__(self, name="-[Royal Guard Ant]-", icon="A", lvl=23, max_hp=2200, hp=2200, st=65, df=25, ac=0, mp=0,
                  evasion=5, crit_rate=5, crit_dmg=50, hp_rr=10, hp_ra=100, species="insect",
                  xp=150, enhancement_chances=None):
         super().__init__(name, icon, lvl, max_hp, hp, st, df, ac, mp, evasion, crit_rate, crit_dmg, hp_rr, hp_ra,
@@ -205,7 +205,7 @@ class RoyalGuardAnt(Monster):
 
 
 class AntQueen(Monster):
-    def __init__(self, name="~{Ant Queen}~", icon="A", lvl=25, max_hp=9000, hp=9000, st=87, df=30, ac=0, mp=0, evasion=10,
+    def __init__(self, name="~{Ant Queen}~", icon="A", lvl=25, max_hp=6000, hp=6000, st=70, df=30, ac=0, mp=0, evasion=10,
                  crit_rate=5, crit_dmg=50, hp_rr=10, hp_ra=200, species="insect",
                  xp=500, enhancement_chances=None):
         if enhancement_chances is None:
@@ -266,7 +266,7 @@ class KoboldHunter(Monster):
 
 
 class KoboldWarrior(Monster):
-    def __init__(self, name="Kobold Warrior", icon="k", lvl=15, max_hp=1200, hp=1200, st=28, df=11, ac=0, mp=0, evasion=4,
+    def __init__(self, name="Kobold Warrior", icon="k", lvl=15, max_hp=1200, hp=1000, st=28, df=11, ac=0, mp=0, evasion=4,
                  crit_rate=5, crit_dmg=50, hp_rr=5, hp_ra=5, species="humanoid",
                  xp=26, enhancement_chances=None):
         super().__init__(name, icon, lvl, max_hp, hp, st, df, ac, mp, evasion, crit_rate, crit_dmg, hp_rr, hp_ra,
@@ -276,7 +276,7 @@ class KoboldWarrior(Monster):
 
 
 class KoboldElite(Monster):
-    def __init__(self, name="-[Kobold Elite]-", icon="K", lvl=22, max_hp=3000, hp=3000, st=38, df=16, ac=0, mp=0, evasion=8,
+    def __init__(self, name="-[Kobold Elite]-", icon="K", lvl=22, max_hp=1200, hp=1200, st=38, df=16, ac=0, mp=0, evasion=8,
                  crit_rate=5, crit_dmg=50, hp_rr=5, hp_ra=60, species="humanoid",
                  xp=80, enhancement_chances=None):
         super().__init__(name, icon, lvl, max_hp, hp, st, df, ac, mp, evasion, crit_rate, crit_dmg, hp_rr, hp_ra,
@@ -286,7 +286,7 @@ class KoboldElite(Monster):
 
 
 class KoboldChief(Monster):
-    def __init__(self, name="~{Kobold Chief}~", icon="K", lvl=27, max_hp=7500, hp=7500, st=50, df=22, ac=0, mp=0, evasion=7,
+    def __init__(self, name="~{Kobold Chief}~", icon="K", lvl=27, max_hp=6500, hp=6500, st=50, df=22, ac=0, mp=0, evasion=7,
                  crit_rate=5, crit_dmg=50, hp_rr=5, hp_ra=150, species="humanoid",
                  xp=600, enhancement_chances=None):
         if enhancement_chances is None:
@@ -341,7 +341,7 @@ class Boar(Monster):
 
 
 class Rakarz(Monster):
-    def __init__(self, name="~{Rakarz, the Lion of the Fields}~", icon="R", lvl=30, max_hp=9000, hp=9000, st=62, df=26, ac=0, mp=0, evasion=15,
+    def __init__(self, name="~{Rakarz, the Lion of the Fields}~", icon="R", lvl=30, max_hp=9000, hp=9000, st=72, df=26, ac=0, mp=0, evasion=15,
                  crit_rate=5, crit_dmg=50, hp_rr=5, hp_ra=50, species="beast",
                  xp=700, enhancement_chances=None):
         if enhancement_chances is None:

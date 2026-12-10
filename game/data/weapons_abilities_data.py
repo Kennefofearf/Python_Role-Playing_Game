@@ -14,7 +14,7 @@ COMMON_WEAPON_ABILITIES = {
         target_type="enemy",
         effects=[
             DamageEffect(
-                base_dmg=3,
+                base_dmg=18,
                 scaling_stat="st",
                 scaling=0.1,
                 dmg_type=["physical", "slash"]
@@ -23,7 +23,7 @@ COMMON_WEAPON_ABILITIES = {
                 effect_id="bleed",
                 name="bleed_gash",
                 verb=f"bleeds for",
-                damage=2,
+                damage=6,
                 interval=1.0,
                 duration=5.0
             )
@@ -38,7 +38,7 @@ COMMON_WEAPON_ABILITIES = {
         target_type="enemy",
         effects=[
             DamageEffect(
-                base_dmg=10,
+                base_dmg=30,
                 scaling_stat="st",
                 scaling=0.1,
                 dmg_type=["physical", "blunt"]
@@ -54,7 +54,7 @@ COMMON_WEAPON_ABILITIES = {
         target_type="enemy",
         effects=[
             DamageEffect(
-                base_dmg=5,
+                base_dmg=15,
                 scaling_stat="evasion",
                 scaling=0.2,
                 dmg_type=["physical"]
@@ -158,7 +158,7 @@ COMMON_WEAPON_ABILITIES = {
         target_type="enemy",
         effects=[
             DamageEffect(
-                base_dmg=25,
+                base_dmg=35,
                 scaling_stat="st",
                 scaling=0.1,
                 dmg_type=["physical", "slash"]
@@ -198,7 +198,7 @@ COMMON_WEAPON_ABILITIES = {
         target_type="enemy",
         effects=[
             DamageEffect(
-                base_dmg=15,
+                base_dmg=30,
                 scaling_stat="evasion",
                 scaling=0.2,
                 dmg_type=["physical"]

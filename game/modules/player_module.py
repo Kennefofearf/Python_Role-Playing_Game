@@ -2,11 +2,11 @@ import curses
 import random
 import time
 
-from UI.colors import RED_BG
+from UI.colors import YELLOW, MAGENTA
 from modules.item_module import Item
-from data.skill_node_data import COMMON_NODES, CAPSTONE_NODES, NODE_POOLS
+from data.skill_node_data import CAPSTONE_NODES, NODE_POOLS
 from systems.combat.abilities.auras import get_passive_bonus
-from UI.visual_effects import get_entity_color
+from UI.visual_effects import get_entity_color_take_dmg
 
 
 class Player:
@@ -72,7 +72,7 @@ class Player:
     @hp.setter
     def hp(self, value):
 
-        self._hp = max(0, min(value, self.base_max_hp))
+        self._hp = max(0, min(value, self.max_hp))
 
     @property
     def max_hp(self):
@@ -342,13 +342,18 @@ class Player:
 
     # Calculates XP gain and uses it to update the XP bar
 
-    def xp_gain(self, xp):
+    def xp_gain(self, xp, combat_messages):
         self.req_xp -= xp
 
         while self.req_xp <= 0:
             xp_overflow = -self.req_xp
             self.lvl += 1
             hp_gain = random.choice([5, 7, 7, 7, 10, 20])
+
+            if combat_messages is not None:
+                combat_messages.append([(f"Congratulations! You have reached Level {self.lvl}!!!",
+                                         curses.color_pair(MAGENTA))])
+
             self.base_max_hp += hp_gain
             self._hp += hp_gain
             self.total_req_xp += 5 + self.lvl * 5
@@ -375,7 +380,7 @@ class Player:
 
         if (start_y <= screen_y < start_y + camera.height and start_x <= screen_x < start_x + camera.width):
 
-            color = get_entity_color(self, curses.A_NORMAL)
+            color = get_entity_color_take_dmg(self, curses.A_NORMAL)
 
             stdscr.addch(screen_y, screen_x, self.icon, color)
             prev_positions.append((screen_y, screen_x))

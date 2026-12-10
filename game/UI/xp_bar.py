@@ -1,5 +1,5 @@
 import curses
-from UI.colors import init_colors
+from UI.colors import init_colors, MAGENTA
 
 
 def create_xp_bar(stdscr):
@@ -26,7 +26,7 @@ def draw_xp_bar(xp_bar, player):
     col = 2
 
     xp_bar.addstr(1, 1, f"[")
-    xp_bar.addstr(1, 2, f"{player.xp_bar_text}")
+    xp_bar.addstr(1, 2, f"{player.xp_bar_text}", curses.color_pair(MAGENTA))
     xp_bar.addstr(1, 70, f"]")
 
     xp_bar.refresh()

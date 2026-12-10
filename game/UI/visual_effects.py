@@ -2,7 +2,7 @@ import curses
 import sys
 import time
 
-from UI.colors import RED_BG, PLAYER
+from UI.colors import RED_BG, PLAYER, CYAN
 
 flash_until = 0.0
 
@@ -16,11 +16,18 @@ def screen_flash(duration=0.15):
     flash_until = time.monotonic() + duration
 
 
-def get_entity_color(entity, default_color):
+def get_entity_color_take_dmg(entity, default_color):
     if time.monotonic() < entity.damage_flash_until:
         return curses.color_pair(RED_BG)
 
     return default_color
+
+
+def get_entity_color_perf_dodge(entity):
+    if time.monotonic() < 0.2:
+        return entity.curses.color_pair(CYAN)
+
+    return entity.curses.A_NORMAL
 
 
 def update_visual_effects():

@@ -2,7 +2,7 @@ import curses
 import time
 from data.weapons_abilities_data import COMMON_WEAPON_ABILITIES
 from systems.combat.abilities.auras import AURA_ABILITIES
-from UI.colors import UNAVAILABLE
+from UI.colors import UNAVAILABLE, YELLOW
 
 
 def create_action_bar(stdscr):
@@ -45,7 +45,7 @@ def draw_action_bar(action_bar, player):
             ability = COMMON_WEAPON_ABILITIES[ability_id]
 
             if not player.has_equipped_ability(ability_id):
-                action_bar.addstr(1, col, f"{slot}: {ability.name}", curses.color_pair(UNAVAILABLE))
+                action_bar.addstr(row, col, f"{slot}: {ability.name}", curses.color_pair(UNAVAILABLE))
             else:
                 cooldown_end = player.cooldowns.get(ability_id, 0)
                 remaining = cooldown_end - time.time()
@@ -59,7 +59,7 @@ def draw_action_bar(action_bar, player):
 
                     action_bar.addstr(row, col, f"{slot}: ["
                                         f"{cooldown_bar_text:<23}"
-                                        f"] {int(remaining)}")
+                                        f"] {int(remaining)}", curses.color_pair(YELLOW))
 
                 else:
                     action_bar.addstr(row, col, f"{slot}: {ability.name}")

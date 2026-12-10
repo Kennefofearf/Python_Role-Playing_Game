@@ -7,11 +7,10 @@ def apprentice_xp_bonus(user):
         if item is None:
             continue
 
-        elif item.has_node("apprentice"):
-            apprentice_node = item.skill_tree.get("apprentice")
-
-            if apprentice_node.points > 0:
-                bonus += 1
+        for node in item.skill_tree["nodes"].values():
+            if node["node_id"] == "apprentice":
+                if node["points"] > 0:
+                    bonus += 1
 
     return bonus
 

@@ -16,7 +16,7 @@ def is_adjacent(p1, p2):
 
 
 def enemy_death_handler(player, target, add_log_messages, combat_messages):
-    player.xp_gain(target.xp)
+    player.xp_gain(target.xp, combat_messages)
     add_log_messages(combat_messages, [(f"{target.name} falls! Gained {target.xp} XP!", 2)])
 
     dropped_item = roll_item_drop(target)

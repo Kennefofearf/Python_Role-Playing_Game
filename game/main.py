@@ -21,7 +21,7 @@ from UI.combat_log import create_combat_log_windows, draw_log, handle_scroll_log
 from UI.action_bar import create_action_bar, draw_action_bar
 from UI.create_game_windows import create_game_windows
 from UI.map_editor import map_editor
-from UI.visual_effects import update_visual_effects, get_entity_color
+from UI.visual_effects import update_visual_effects, get_entity_color_take_dmg
 from modules.player_module import Player
 from modules.camera_module import Camera
 from systems.player_persistence.save_character import player_to_dict
@@ -123,7 +123,7 @@ def draw_enemies(stdscr, enemies, selected, prev_positions, camera, start_y, sta
         else:
             attr = curses.A_NORMAL
 
-        attr = get_entity_color(enemy, attr)
+        attr = get_entity_color_take_dmg(enemy, attr)
 
         stdscr.addch(screen_y, screen_x, enemy.icon, attr)
         prev_positions.append((screen_y, screen_x))

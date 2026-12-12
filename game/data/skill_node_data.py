@@ -23,6 +23,16 @@ COMMON_NODES = {
                 unlocks=[],
                 skill_tags=["weapon"]
             ),
+            "athletic": Node(
+                name="Athletic",
+                tooltip="Skilled and in good health.",
+                points=0,
+                max_points=3,
+                stats={"max_hp": 0, "st": 1, "df": 0, "mp": 0, "ev": 1, "cr": 0, "cd": 0, "hp_rr": 0, "hp_ra": 0},
+                requires=[],
+                unlocks=[],
+                skill_tags=["weapon", "armor"]
+            ),
             "full_body_callus": Node(
                 name="Full Body Callus",
                 tooltip="The skin on your body thickens.",

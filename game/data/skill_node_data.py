@@ -97,8 +97,8 @@ COMMON_NODES = {
                 name="Turtle Instincts",
                 tooltip="You prioritize shielding yourself above all else.",
                 points=0,
-                max_points=3,
-                stats={"max_hp": -15, "st": -3, "df": 5, "mp": 0, "ev": 0, "cr": 0, "cd": 0, "hp_rr": 0, "hp_ra": 0},
+                max_points=1,
+                stats={"max_hp": 0, "st": 0, "df": 5, "mp": 0, "ev": 0, "cr": 0, "cd": 0, "hp_rr": 0, "hp_ra": 0},
                 requires=[],
                 unlocks=[],
                 skill_tags=["weapon", "armor"]
@@ -123,36 +123,36 @@ COMMON_NODES = {
                 unlocks=[],
                 skill_tags=["weapon", "armor"]
             ),
-            "illness": Node(
-                name="Illness",
-                tooltip="The equipment's aura makes you nauseous.",
-                points=0,
-                max_points=3,
-                stats={"max_hp": -10, "st": 0, "df": 0, "mp": 0, "ev": 0, "cr": 0, "cd": 0, "hp_rr": 0, "hp_ra": 0},
-                requires=[],
-                unlocks=[],
-                skill_tags=["weapon", "armor"]
-            ),
-            "handicap": Node(
-                name="Handicap",
-                tooltip="You're very confident in yourself.",
-                points=0,
-                max_points=3,
-                stats={"max_hp": -10, "st": -3, "df": -3, "mp": 0, "ev": 0, "cr": 0, "cd": 0, "hp_rr": 0, "hp_ra": 0},
-                requires=[],
-                unlocks=[],
-                skill_tags=["weapon", "armor"]
-            ),
-            "goof off": Node(
-                name="Goof Off",
-                tooltip="You love wasting time.",
-                points=0,
-                max_points=3,
-                stats={"max_hp": 0, "st": 0, "df": 0, "mp": 0, "ev": 0, "cr": 0, "cd": 0, "hp_rr": 0, "hp_ra": 0},
-                requires=[],
-                unlocks=[],
-                skill_tags=["weapon", "armor"]
-            ),
+            # "illness": Node(
+            #     name="Illness",
+            #     tooltip="The equipment's aura makes you nauseous.",
+            #     points=0,
+            #     max_points=3,
+            #     stats={"max_hp": -10, "st": 0, "df": 0, "mp": 0, "ev": 0, "cr": 0, "cd": 0, "hp_rr": 0, "hp_ra": 0},
+            #     requires=[],
+            #     unlocks=[],
+            #     skill_tags=["weapon", "armor"]
+            # ),
+            # "handicap": Node(
+            #     name="Handicap",
+            #     tooltip="You're very confident in yourself.",
+            #     points=0,
+            #     max_points=3,
+            #     stats={"max_hp": -10, "st": -3, "df": -3, "mp": 0, "ev": 0, "cr": 0, "cd": 0, "hp_rr": 0, "hp_ra": 0},
+            #     requires=[],
+            #     unlocks=[],
+            #     skill_tags=["weapon", "armor"]
+            # ),
+            # "goof off": Node(
+            #     name="Goof Off",
+            #     tooltip="You love wasting time.",
+            #     points=0,
+            #     max_points=3,
+            #     stats={"max_hp": 0, "st": 0, "df": 0, "mp": 0, "ev": 0, "cr": 0, "cd": 0, "hp_rr": 0, "hp_ra": 0},
+            #     requires=[],
+            #     unlocks=[],
+            #     skill_tags=["weapon", "armor"]
+            # ),
             "first aid training": Node(
                 name="First Aid Training",
                 tooltip="You quickly tend to your wounds.",
@@ -434,6 +434,16 @@ BLUE_NODES = {
             "fluid swings": Node(
                 name="Fluid Swings",
                 tooltip="Your swings are practiced and professional.",
+                points=0,
+                max_points=3,
+                stats={"st": 3},
+                requires=[],
+                unlocks=[],
+                skill_tags=["weapon", "armor"]
+            ),
+            "muscle endurance": Node(
+                name="Muscle Endurance",
+                tooltip="Your strength keeps your muscles from tiring.",
                 points=0,
                 max_points=3,
                 stats={"st": 3},

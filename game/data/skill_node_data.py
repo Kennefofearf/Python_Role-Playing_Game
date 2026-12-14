@@ -123,36 +123,36 @@ COMMON_NODES = {
                 unlocks=[],
                 skill_tags=["weapon", "armor"]
             ),
-            # "illness": Node(
-            #     name="Illness",
-            #     tooltip="The equipment's aura makes you nauseous.",
-            #     points=0,
-            #     max_points=3,
-            #     stats={"max_hp": -10, "st": 0, "df": 0, "mp": 0, "ev": 0, "cr": 0, "cd": 0, "hp_rr": 0, "hp_ra": 0},
-            #     requires=[],
-            #     unlocks=[],
-            #     skill_tags=["weapon", "armor"]
-            # ),
-            # "handicap": Node(
-            #     name="Handicap",
-            #     tooltip="You're very confident in yourself.",
-            #     points=0,
-            #     max_points=3,
-            #     stats={"max_hp": -10, "st": -3, "df": -3, "mp": 0, "ev": 0, "cr": 0, "cd": 0, "hp_rr": 0, "hp_ra": 0},
-            #     requires=[],
-            #     unlocks=[],
-            #     skill_tags=["weapon", "armor"]
-            # ),
-            # "goof off": Node(
-            #     name="Goof Off",
-            #     tooltip="You love wasting time.",
-            #     points=0,
-            #     max_points=3,
-            #     stats={"max_hp": 0, "st": 0, "df": 0, "mp": 0, "ev": 0, "cr": 0, "cd": 0, "hp_rr": 0, "hp_ra": 0},
-            #     requires=[],
-            #     unlocks=[],
-            #     skill_tags=["weapon", "armor"]
-            # ),
+            "illness": Node(
+                name="Illness",
+                tooltip="The equipment's aura makes you nauseous.",
+                points=0,
+                max_points=3,
+                stats={"max_hp": -10, "st": 0, "df": 0, "mp": 0, "ev": 0, "cr": 0, "cd": 0, "hp_rr": 0, "hp_ra": 0},
+                requires=[],
+                unlocks=[],
+                skill_tags=["weapon", "armor"]
+            ),
+            "handicap": Node(
+                name="Handicap",
+                tooltip="You're very confident in yourself.",
+                points=0,
+                max_points=3,
+                stats={"max_hp": -10, "st": -3, "df": -3, "mp": 0, "ev": 0, "cr": 0, "cd": 0, "hp_rr": 0, "hp_ra": 0},
+                requires=[],
+                unlocks=[],
+                skill_tags=["weapon", "armor"]
+            ),
+            "goof off": Node(
+                name="Goof Off",
+                tooltip="You love wasting time.",
+                points=0,
+                max_points=3,
+                stats={"max_hp": 0, "st": 0, "df": 0, "mp": 0, "ev": 0, "cr": 0, "cd": 0, "hp_rr": 0, "hp_ra": 0},
+                requires=[],
+                unlocks=[],
+                skill_tags=["weapon", "armor"]
+            ),
             "first aid training": Node(
                 name="First Aid Training",
                 tooltip="You quickly tend to your wounds.",
@@ -286,6 +286,17 @@ COMMON_NODES = {
                 unlocks=[],
                 skill_tags=["weapon"],
                 damage_modifiers={"all": 0.05}
+            ),
+            "future sight": Node(
+                name="Future Sight",
+                tooltip="You know when the enemy will attack. "
+                        "View the cooldown on the target's auto attack.",
+                points=0,
+                max_points=1,
+                stats={"max_hp": 0, "st": 0, "df": 0, "mp": 0, "ev": 0, "cr": 0, "cd": 0, "hp_rr": 0, "hp_ra": 0},
+                requires=[],
+                unlocks=[],
+                skill_tags=["weapon", "armor"],
             ),
             "nsuns": Node(
                 name="nSuns",

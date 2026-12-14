@@ -1,5 +1,8 @@
 import curses
-from UI.colors import RED
+import time
+
+from UI.colors import RED, YELLOW
+from modules.player_module import Player
 
 
 def create_enemy_window(stdscr):
@@ -18,7 +21,7 @@ def create_enemy_window(stdscr):
     return target_window
 
 
-def draw_enemy_window(enemy_window, selected):
+def draw_enemy_window(enemy_window, selected, player):
     enemy_window.erase()
     enemy_window.border(ord("#"), ord("#"), ord("#"), ord("#"), ord("O"), ord("O"), ord("O"), ord("O"))
 
@@ -40,6 +43,19 @@ def draw_enemy_window(enemy_window, selected):
         enemy_window.addstr(3, win_w // 2 - (len(hp_display) // 2), hp_display)
         enemy_window.addstr(4, win_w // 6, f"STR: {selected.st}")
         enemy_window.addstr(4, win_w - (win_w // 3), f"DEF: {selected.df}")
+        if player.has_equipped_ability("future sight"):
+            now = time.time()
+            cooldown_end = selected.last_attack_time + selected.attack_cooldown
+            remaining = cooldown_end - now
+            if remaining > 0:
+                bar_width = 60
+                progress = remaining / selected.attack_cooldown
+                cooldown_bar_count = int(progress * bar_width)
+                cooldown_bar_count = max(0, min(bar_width, cooldown_bar_count))
+
+                cooldown_bar_text = '=' * cooldown_bar_count
+
+                enemy_window.addstr(5, 6, f"{cooldown_bar_text:<20}", curses.color_pair(YELLOW))
 
         enemy_window.refresh()
     else:

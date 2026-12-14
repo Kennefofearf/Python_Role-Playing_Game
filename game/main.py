@@ -358,7 +358,7 @@ def gamestart(stdscr, player):
         draw_xp_bar(xp_bar, player)
 
         draw_character_sheet(character_sheet, player)
-        draw_enemy_window(enemy_window, selected)
+        draw_enemy_window(enemy_window, selected, player)
 
         player.player_spawn(stdscr, prev_positions, camera, start_y, start_x)
         draw_enemies(stdscr, enemies, selected, prev_positions, camera, start_y, start_x)

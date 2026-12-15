@@ -472,8 +472,8 @@ BLUE_NODES = {
                 unlocks=[],
                 skill_tags=["weapon", "armor"]
             ),
-            "Self Surgery": Node(
-                name="self surgery",
+            "self surgery": Node(
+                name="Self Surgery",
                 tooltip="You can stitch your own wounds.",
                 points=0,
                 max_points=3,
@@ -482,8 +482,8 @@ BLUE_NODES = {
                 unlocks=[],
                 skill_tags=["weapon", "armor"]
             ),
-            "Armored": Node(
-                name="armored",
+            "a": Node(
+                name="Armored",
                 tooltip="You are well versed in armor.",
                 points=0,
                 max_points=3,
@@ -492,8 +492,18 @@ BLUE_NODES = {
                 unlocks=[],
                 skill_tags=["armor"]
             ),
-            "Regen Dump": Node(
-                name="regen dump",
+            "defensive": Node(
+                name="Defensive",
+                tooltip="You are well trained in defending yourself.",
+                points=0,
+                max_points=3,
+                stats={"df": 2},
+                requires=[],
+                unlocks=[],
+                skill_tags=["weapon", "armor"]
+            ),
+            "regen dump": Node(
+                name="Regen Dump",
                 tooltip="For when you're floating too many skill points.",
                 points=0,
                 max_points=50,
@@ -502,8 +512,8 @@ BLUE_NODES = {
                 unlocks=[],
                 skill_tags=["weapon", "armor"]
             ),
-            "Easily Cured": Node(
-                name="easily cured",
+            "easily cured": Node(
+                name="Easily Cured",
                 tooltip="Medicine works fast in your body.",
                 points=0,
                 max_points=3,
@@ -512,8 +522,18 @@ BLUE_NODES = {
                 unlocks=[],
                 skill_tags=["weapon", "armor"]
             ),
+            "regenerative gene": Node(
+                name="Regenerative Gene",
+                tooltip="Healing quickly runs in your bloodline.",
+                points=0,
+                max_points=3,
+                stats={"hp_ra": 0.5},
+                requires=[],
+                unlocks=[],
+                skill_tags=["weapon", "armor"]
+            ),
             "well prepared": Node(
-                name="well prepared",
+                name="Well Prepared",
                 tooltip="Danger never gets a jump on you.",
                 points=0,
                 max_points=3,

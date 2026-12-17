@@ -280,8 +280,11 @@ def open_skill_tree_node_window(stdscr, selected_item, selected_slot, player):
                 node_description_window.addstr(row, 2, f"Node is not yet unlocked.")
 
         elif key in ASSIGN_HOTKEY:
-            if node_rank > 0 and selected_item == player.weapon:
+            equipment = [player.weapon, player.head, player.chest, player.feet]
+
+            if node_rank > 0 and selected_item in equipment:
                 slot = ASSIGN_HOTKEY[key]
+
                 for ability_id in node_data.unlocks:
                     player.equip_ability(ability_id, slot)
 

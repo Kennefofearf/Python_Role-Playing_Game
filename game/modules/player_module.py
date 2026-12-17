@@ -2,11 +2,11 @@ import curses
 import random
 import time
 
-from UI.colors import YELLOW, MAGENTA
+from UI.colors import MAGENTA
 from modules.item_module import Item
 from data.skill_node_data import CAPSTONE_NODES, NODE_POOLS
 from systems.combat.abilities.auras import get_passive_bonus
-from UI.visual_effects import get_entity_color_take_dmg
+from UI.visual_effects import get_entity_color
 
 
 class Player:
@@ -37,6 +37,7 @@ class Player:
         self.active_effects = []
         self.cooldowns = {}
         self.failed_dodge = False
+        self.perfect_dodge_flash_until = 0
 
         # combat passives
 
@@ -282,7 +283,13 @@ class Player:
             if item and ability_id in item.unlocked_abilities:
                 return True
 
+        return False
+
     def equip_ability(self, ability_id, slot):
+        with open("debug.txt", "a") as f:
+            f.write(f"Ability: {ability_id!r}, Slot: {slot}\n")
+            f.write(f"Equipped: {self.has_equipped_ability(ability_id)}\n")
+
         if not self.has_equipped_ability(ability_id):
             return False
 
@@ -380,7 +387,7 @@ class Player:
 
         if (start_y <= screen_y < start_y + camera.height and start_x <= screen_x < start_x + camera.width):
 
-            color = get_entity_color_take_dmg(self, curses.A_NORMAL)
+            color = get_entity_color(self, curses.A_NORMAL)
 
             stdscr.addch(screen_y, screen_x, self.icon, color)
             prev_positions.append((screen_y, screen_x))

@@ -18,10 +18,7 @@ def rebuild_abilities(unit):
 
 
 def can_use_ability(user, ability_id, now):
-    if not user.weapon:
-        return False, "Required weapon not equipped..."
-
-    if ability_id not in user.weapon.unlocked_abilities:
+    if not user.has_equipped_ability(ability_id):
             return False, "Required weapon not equipped..."
 
     if ability_id not in user.ability_slots.values():

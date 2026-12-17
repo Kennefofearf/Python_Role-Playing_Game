@@ -295,7 +295,7 @@ COMMON_NODES = {
                 max_points=1,
                 stats={"max_hp": 0, "st": 0, "df": 0, "mp": 0, "ev": 0, "cr": 0, "cd": 0, "hp_rr": 0, "hp_ra": 0},
                 requires=[],
-                unlocks=[],
+                unlocks=["future sight"],
                 skill_tags=["weapon", "armor"],
             ),
             "nsuns": Node(
@@ -370,7 +370,7 @@ COMMON_NODES = {
             ),
             "bash": Node(
                 name="Bash",
-                tooltip="Bash the target with the hilt of your weapon for base 10 damage.",
+                tooltip="Bash the target with the hilt of your weapon for base 30 damage.",
                 points=0,
                 max_points=1,
                 stats={},
@@ -398,7 +398,7 @@ COMMON_NODES = {
                 unlocks=["quick hit"],
                 skill_tags=["weapon"]
             ),
-            "head_rattle": Node(
+            "head rattle": Node(
                 name="Head Rattle",
                 tooltip="Hit the target on the head for 7 damage and stunning them for 2 seconds.",
                 points=0,

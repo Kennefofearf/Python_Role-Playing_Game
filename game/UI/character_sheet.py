@@ -23,8 +23,13 @@ def draw_character_sheet(character_sheet_window, player):
 
     character_sheet_window.erase()
     character_sheet_window.border(ord("#"), ord("#"), ord("#"), ord("#"), ord("O"), ord("O"), ord("O"), ord("O"))
-    min_dmg = player.weapon.min_dmg + player.st
-    max_dmg = player.weapon.max_dmg + player.st
+
+    if player.weapon:
+        min_dmg = player.weapon.min_dmg + player.st
+        max_dmg = player.weapon.max_dmg + player.st
+    else:
+        min_dmg = player.st
+        max_dmg = player.st
 
     character_sheet_window.addstr(1, (sheet_x - len(player.name)) // 2, f"{player.name} Lvl: {player.lvl}")
     character_sheet_window.addstr(3, 2, f"DMG: {min_dmg} - {max_dmg}")

@@ -1,4 +1,6 @@
-from UI.visual_effects import screen_flash, get_entity_color_perf_dodge
+import time
+
+from UI.visual_effects import screen_flash
 
 
 def perfect_dodge_bonus(user, target, now):
@@ -8,16 +10,17 @@ def perfect_dodge_bonus(user, target, now):
 
     if elapsed <= target.attack_cooldown:
         if elapsed >= target.attack_cooldown * 0.95:
-            screen_flash(1.0)
+            screen_flash(0.5)
             bonus_dodge_dmg = 6 + round(10 * (user.base_evasion / 5))
 
             return bonus_dodge_dmg, take_extra_dmg
         elif elapsed >= target.attack_cooldown * 0.9:
-            get_entity_color_perf_dodge(user)
+            user.perfect_dodge_flash_until = time.monotonic() + 0.2
             bonus_dodge_dmg = 3 + round(5 * (user.base_evasion / 5))
 
             return bonus_dodge_dmg, take_extra_dmg
         elif elapsed >= target.attack_cooldown * 0.8:
+            user.perfect_dodge_flash_until = time.monotonic() + 0.2
             bonus_dodge_dmg = 2 + round(2 * (user.base_evasion / 5))
 
             return bonus_dodge_dmg, take_extra_dmg

@@ -99,7 +99,7 @@ COMMON_WEAPON_ABILITIES = {
     ),
     "combo ender": Ability(
         ability_id="combo ender",
-        name="combo_ender",
+        name="Combo Ender",
         tooltip="Attempt to end the target's life with a heavy blow. "
                         "Deals 20% more damage for each ability on cooldown.",
         cooldown=90,

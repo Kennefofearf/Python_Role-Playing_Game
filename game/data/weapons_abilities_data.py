@@ -8,7 +8,7 @@ COMMON_WEAPON_ABILITIES = {
     "gash": Ability(
         ability_id="gash",
         name="Gash",
-        tooltip="Give the target a deep cut that bleeds 2 damage/1 secs for 5 seconds.",
+        tooltip="Give the target a deep cut. Dealing 30 damage over 5 seconds.",
         cooldown=16,
         range=1,
         target_type="enemy",
@@ -32,7 +32,7 @@ COMMON_WEAPON_ABILITIES = {
     "bash": Ability(
         ability_id="bash",
         name="Bash",
-        tooltip="Hit the target with the hilt of your weapon for 10 damage.",
+        tooltip="Hit the target with the hilt of your weapon for 30 damage.",
         cooldown=10,
         range=1,
         target_type="enemy",
@@ -48,7 +48,7 @@ COMMON_WEAPON_ABILITIES = {
     "quick hit": Ability(
         ability_id="quick hit",
         name="Quick Hit",
-        tooltip="Hit the target quickly for 5 damage. Fast cooldown.",
+        tooltip="Hit the target quickly for 15 damage. Fast cooldown.",
         cooldown=3,
         range=1,
         target_type="enemy",

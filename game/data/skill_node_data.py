@@ -380,7 +380,7 @@ COMMON_NODES = {
             ),
             "gash": Node(
                 name="Gash",
-                tooltip="Give the target a deep cut. Dealing 10 damage over 5 seconds.",
+                tooltip="Give the target a deep cut. Dealing 30 damage over 5 seconds.",
                 points=0,
                 max_points=1,
                 stats={},
@@ -390,7 +390,7 @@ COMMON_NODES = {
             ),
             "quick hit": Node(
                 name="Quick Hit",
-                tooltip="Hit the target quickly for 5 damage. Fast cooldown.",
+                tooltip="Hit the target quickly for 15 damage. Fast cooldown.",
                 points=0,
                 max_points=1,
                 stats={},

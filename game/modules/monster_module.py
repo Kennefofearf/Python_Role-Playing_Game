@@ -6,7 +6,7 @@ class Monster:
 
     def __init__(self, name, icon, lvl, max_hp, hp, st, df, ac, mp, evasion, crit_rate,
                  crit_dmg, hp_rr, hp_ra, species, xp, respawn_delay, attack_cooldown, drop_chance,
-                 enhancement_chances=None):
+                 forced_rarity=None, enhancement_chances=None):
         self.name = name
         self.icon = icon
         self.lvl = lvl
@@ -43,6 +43,7 @@ class Monster:
         self.random_movement = random.randint(1, 10)
         self.random_direction = random.randint(-1, 1)
         self.drop_chance = drop_chance
+        self.forced_rarity = forced_rarity
         self.enhancement_chances = (
             {0: 100, 1: 1, 2: 0.5, 3: 0.1} if enhancement_chances is None
             else enhancement_chances.copy()
@@ -213,7 +214,7 @@ class AntQueen(Monster):
         super().__init__(name, icon, lvl, max_hp, hp, st, df, ac, mp, evasion, crit_rate, crit_dmg, hp_rr, hp_ra,
                          species, xp,
                          respawn_delay=None, attack_cooldown=2.5,
-                         drop_chance=1.0, enhancement_chances=enhancement_chances)
+                         drop_chance=1.0, forced_rarity="blue", enhancement_chances=enhancement_chances)
 
 
 class GiantSpider(Monster):
@@ -266,7 +267,7 @@ class KoboldHunter(Monster):
 
 
 class KoboldWarrior(Monster):
-    def __init__(self, name="Kobold Warrior", icon="k", lvl=15, max_hp=1200, hp=1000, st=28, df=11, ac=0, mp=0, evasion=4,
+    def __init__(self, name="Kobold Warrior", icon="k", lvl=15, max_hp=700, hp=700, st=28, df=11, ac=0, mp=0, evasion=4,
                  crit_rate=5, crit_dmg=50, hp_rr=5, hp_ra=5, species="humanoid",
                  xp=26, enhancement_chances=None):
         super().__init__(name, icon, lvl, max_hp, hp, st, df, ac, mp, evasion, crit_rate, crit_dmg, hp_rr, hp_ra,
@@ -294,7 +295,7 @@ class KoboldChief(Monster):
         super().__init__(name, icon, lvl, max_hp, hp, st, df, ac, mp, evasion, crit_rate, crit_dmg, hp_rr, hp_ra,
                          species, xp,
                          respawn_delay=None, attack_cooldown=1.5,
-                         drop_chance=1.0, enhancement_chances=enhancement_chances)
+                         drop_chance=1.0, forced_rarity="blue", enhancement_chances=enhancement_chances)
 
 
 class Bear(Monster):
@@ -349,4 +350,4 @@ class Rakarz(Monster):
         super().__init__(name, icon, lvl, max_hp, hp, st, df, ac, mp, evasion, crit_rate, crit_dmg, hp_rr, hp_ra,
                          species, xp,
                          respawn_delay=None, attack_cooldown=1.0,
-                         drop_chance=1.0, enhancement_chances=enhancement_chances)
+                         drop_chance=1.0, forced_rarity="blue", enhancement_chances=enhancement_chances)

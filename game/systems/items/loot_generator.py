@@ -18,19 +18,19 @@ def dbg(data):
         f.write("\n\n")
 
 
-def create_affix_pool(item_level):
+def create_affix_pool(item_level, forced_rarity=None):
     pools = []
 
     if item_level >= 1:
         pools.append(GREEN_AFFIXES)
 
-    if item_level >= 21:
+    if item_level >= 21 or forced_rarity == "blue":
         pools.append(BLUE_AFFIXES)
 
-    if item_level >= 41:
+    if item_level >= 41 or forced_rarity == "yellow":
         pools.append(YELLOW_AFFIXES)
 
-    if item_level >= 51:
+    if item_level >= 51 or forced_rarity == "purple":
         pools.append(PURPLE_AFFIXES)
 
     return pools
@@ -57,8 +57,8 @@ def filter_affixes_by_item_type(affixes, item_type):
     return filtered
 
 
-def choose_affixes(item_level, item_type):
-    pools = create_affix_pool(item_level)
+def choose_affixes(item_level, item_type, forced_rarity=None):
+    pools = create_affix_pool(item_level, forced_rarity)
     available_affixes = merge_affix_pools(pools)
 
     prefixes = {"green": [], "blue": [], "yellow": [], "purple": []}
@@ -80,16 +80,19 @@ def choose_affixes(item_level, item_type):
     # has_suffix = random.random() <= 0.2
     # has_prefix = random.random() <= 0.2
 
-    roll = random.random()
-
-    if roll <= 0.01:
-        rarity = "purple"
-    elif roll <= 0.06:
-        rarity = "yellow"
-    elif roll <= 0.21:
-        rarity = "blue"
+    if forced_rarity is not None:
+        rarity = forced_rarity
     else:
-        rarity = None
+        roll = random.random()
+
+        if roll <= 0.01:
+            rarity = "purple"
+        elif roll <= 0.06:
+            rarity = "yellow"
+        elif roll <= 0.21:
+            rarity = "blue"
+        else:
+            rarity = None
 
     if rarity is None:
         green_roll_1 = random.random()
@@ -274,7 +277,7 @@ def create_item_instance(base):
     return Item()
 
 
-def generate_item(base_id, item_level):
+def generate_item(base_id, item_level, forced_rarity=None):
     base = EQUIPMENT[base_id]
 
     item = create_item_instance(base)
@@ -305,7 +308,10 @@ def generate_item(base_id, item_level):
     if item.type == "weapon":
         item.max_xp = item.calculate_item_xp_requirement()
 
-    item.affixes, available_affixes = choose_affixes(item_level=item_level, item_type=item.type)
+    item.affixes, available_affixes = choose_affixes(item_level=item_level,
+                                                     item_type=item.type,
+                                                     forced_rarity=forced_rarity
+                                                     )
 
     if item.type == "weapon" and item.affixes:
         dmg_bonus = random.choice([0, 1, 2])
@@ -343,7 +349,10 @@ def roll_item_drop(enemy):
 
     base_id = random.choice(list(EQUIPMENT.keys()))
 
-    item = generate_item(base_id, item_level)
+    item = generate_item(base_id,
+                         item_level,
+                         forced_rarity=getattr(enemy, "forced_rarity", None)
+                         )
 
     enhancement = roll_enhancement(enemy)
 

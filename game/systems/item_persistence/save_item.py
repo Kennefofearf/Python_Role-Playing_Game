@@ -14,7 +14,8 @@ def item_to_dict(item):
         "skill_tags": item.skill_tags,
         "affixes": item.affixes,
         "skill_tree": item.skill_tree,
-        "unlocked_abilities": item.unlocked_abilities
+        "unlocked_abilities": item.unlocked_abilities,
+        "enhancement": item.enhancement
     }
 
     if item.type == "weapon":

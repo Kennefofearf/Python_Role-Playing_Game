@@ -30,5 +30,6 @@ def item_dict_to_item(data):
     item.affixes = data["affixes"]
     item.skill_tree = skill_tree_from_dict(data["skill_tree"])
     item.unlocked_abilities = data["unlocked_abilities"]
+    item.enhancement = data.get("enhancement", 0)
 
     return item

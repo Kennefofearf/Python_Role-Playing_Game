@@ -33,8 +33,8 @@ def title_screen(stdscr, saved_characters):
         else:
             can_continue = False
 
-        stdscr.addstr(row, start_x - (len(map_editor) // 2), map_editor)
-        row += 2
+        # stdscr.addstr(row, start_x - (len(map_editor) // 2), map_editor)
+        # row += 2
 
         stdscr.addstr(row, start_x - (len(quit_option) // 2), quit_option)
 

@@ -166,7 +166,7 @@ class AntWorker(Monster):
 
 
 class AntElite(Monster):
-    def __init__(self, name="-[Elite Ant]-", icon="A", lvl=12, max_hp=1000, hp=1000, st=35, df=10, ac=0, mp=0,
+    def __init__(self, name="-[Elite Ant]-", icon="A", lvl=12, max_hp=1000, hp=1000, st=45, df=10, ac=0, mp=0,
                  evasion=1, crit_rate=0, crit_dmg=0, hp_rr=15, hp_ra=10, species="insect",
                  xp=50, enhancement_chances=None):
         super().__init__(name, icon, lvl, max_hp, hp, st, df, ac, mp, evasion, crit_rate, crit_dmg, hp_rr, hp_ra,
@@ -176,7 +176,7 @@ class AntElite(Monster):
 
 
 class RoyalScoutAnt(Monster):
-    def __init__(self, name="-[Royal Scout Ant]-", icon="A", lvl=18, max_hp=800, hp=800, st=32, df=12, ac=0, mp=0,
+    def __init__(self, name="-[Royal Scout Ant]-", icon="A", lvl=18, max_hp=800, hp=800, st=50, df=12, ac=0, mp=0,
                  evasion=5, crit_rate=5, crit_dmg=50, hp_rr=10, hp_ra=30, species="insect",
                  xp=62, enhancement_chances=None):
         super().__init__(name, icon, lvl, max_hp, hp, st, df, ac, mp, evasion, crit_rate, crit_dmg, hp_rr, hp_ra,
@@ -186,7 +186,7 @@ class RoyalScoutAnt(Monster):
 
 
 class RoyalWarriorAnt(Monster):
-    def __init__(self, name="-[Royal Warrior Ant]-", icon="A", lvl=20, max_hp=1200, hp=1200, st=40, df=16, ac=0, mp=0,
+    def __init__(self, name="-[Royal Warrior Ant]-", icon="A", lvl=20, max_hp=1200, hp=1200, st=52, df=16, ac=0, mp=0,
                  evasion=5, crit_rate=5, crit_dmg=50, hp_rr=10, hp_ra=50, species="insect",
                  xp=80, enhancement_chances=None):
         super().__init__(name, icon, lvl, max_hp, hp, st, df, ac, mp, evasion, crit_rate, crit_dmg, hp_rr, hp_ra,
@@ -196,7 +196,7 @@ class RoyalWarriorAnt(Monster):
 
 
 class RoyalGuardAnt(Monster):
-    def __init__(self, name="-[Royal Guard Ant]-", icon="A", lvl=23, max_hp=1500, hp=1500, st=65, df=25, ac=0, mp=0,
+    def __init__(self, name="-[Royal Guard Ant]-", icon="A", lvl=23, max_hp=1500, hp=1500, st=55, df=25, ac=0, mp=0,
                  evasion=5, crit_rate=5, crit_dmg=50, hp_rr=10, hp_ra=100, species="insect",
                  xp=100, enhancement_chances=None):
         super().__init__(name, icon, lvl, max_hp, hp, st, df, ac, mp, evasion, crit_rate, crit_dmg, hp_rr, hp_ra,

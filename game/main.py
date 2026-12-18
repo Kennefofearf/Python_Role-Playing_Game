@@ -457,9 +457,9 @@ def main(stdscr):
             spawn_gems(player)
             gamestart(stdscr, player)
 
-        elif choice == "map_editor":
-            game_map = load_xp(filename)
-            map_editor(stdscr, game_map)
+        # elif choice == "map_editor":
+        #     game_map = load_xp(filename)
+        #     map_editor(stdscr, game_map)
 
         elif choice == "quit":
             return

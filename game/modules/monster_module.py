@@ -278,7 +278,7 @@ class KoboldWarrior(Monster):
 
 
 class KoboldElite(Monster):
-    def __init__(self, name="-[Kobold Elite]-", icon="K", lvl=22, max_hp=1200, hp=1200, st=38, df=16, ac=0, mp=0, evasion=8,
+    def __init__(self, name="-[Kobold Elite]-", icon="K", lvl=20, max_hp=1200, hp=1200, st=42, df=16, ac=0, mp=0, evasion=8,
                  crit_rate=5, crit_dmg=50, hp_rr=5, hp_ra=60, species="humanoid",
                  xp=80, enhancement_chances=None):
         super().__init__(name, icon, lvl, max_hp, hp, st, df, ac, mp, evasion, crit_rate, crit_dmg, hp_rr, hp_ra,

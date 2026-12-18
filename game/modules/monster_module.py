@@ -6,7 +6,7 @@ class Monster:
 
     def __init__(self, name, icon, lvl, max_hp, hp, st, df, ac, mp, evasion, crit_rate,
                  crit_dmg, hp_rr, hp_ra, species, xp, respawn_delay, attack_cooldown, drop_chance,
-                 forced_rarity=None, enhancement_chances=None):
+                 forced_rarity=None, enhancement_chances=None, respawn_seconds=120):
         self.name = name
         self.icon = icon
         self.lvl = lvl
@@ -30,7 +30,7 @@ class Monster:
         self.alive = True
         self.xp = xp
         self.respawn_delay = respawn_delay
-        self.respawn_seconds = 120
+        self.respawn_seconds = respawn_seconds
         self.attack_cooldown = attack_cooldown
         self.damage_flash_until = 0.0
         self.last_attack_time = 0
@@ -206,7 +206,7 @@ class RoyalGuardAnt(Monster):
 
 
 class AntQueen(Monster):
-    def __init__(self, name="~{Ant Queen}~", icon="A", lvl=25, max_hp=6000, hp=6000, st=70, df=30, ac=0, mp=0, evasion=10,
+    def __init__(self, name="{[Ant Queen]}", icon="A", lvl=25, max_hp=6000, hp=6000, st=70, df=30, ac=0, mp=0, evasion=10,
                  crit_rate=5, crit_dmg=50, hp_rr=10, hp_ra=200, species="insect",
                  xp=500, enhancement_chances=None):
         if enhancement_chances is None:
@@ -214,7 +214,8 @@ class AntQueen(Monster):
         super().__init__(name, icon, lvl, max_hp, hp, st, df, ac, mp, evasion, crit_rate, crit_dmg, hp_rr, hp_ra,
                          species, xp,
                          respawn_delay=None, attack_cooldown=2.5,
-                         drop_chance=1.0, forced_rarity="blue", enhancement_chances=enhancement_chances)
+                         drop_chance=1.0, forced_rarity="blue", enhancement_chances=enhancement_chances,
+                         respawn_seconds=600)
 
 
 class GiantSpider(Monster):
@@ -287,7 +288,7 @@ class KoboldElite(Monster):
 
 
 class KoboldChief(Monster):
-    def __init__(self, name="~{Kobold Chief}~", icon="K", lvl=27, max_hp=6500, hp=6500, st=50, df=22, ac=0, mp=0, evasion=7,
+    def __init__(self, name="{[Kobold Chief]}", icon="K", lvl=27, max_hp=6500, hp=6500, st=50, df=22, ac=0, mp=0, evasion=7,
                  crit_rate=5, crit_dmg=50, hp_rr=5, hp_ra=150, species="humanoid",
                  xp=600, enhancement_chances=None):
         if enhancement_chances is None:
@@ -295,7 +296,8 @@ class KoboldChief(Monster):
         super().__init__(name, icon, lvl, max_hp, hp, st, df, ac, mp, evasion, crit_rate, crit_dmg, hp_rr, hp_ra,
                          species, xp,
                          respawn_delay=None, attack_cooldown=1.5,
-                         drop_chance=1.0, forced_rarity="blue", enhancement_chances=enhancement_chances)
+                         drop_chance=1.0, forced_rarity="blue", enhancement_chances=enhancement_chances,
+                         respawn_seconds=600)
 
 
 class Bear(Monster):
@@ -342,7 +344,7 @@ class Boar(Monster):
 
 
 class Rakarz(Monster):
-    def __init__(self, name="~{Rakarz, the Lion of the Fields}~", icon="R", lvl=30, max_hp=9000, hp=9000, st=72, df=26, ac=0, mp=0, evasion=15,
+    def __init__(self, name="{[Rakarz, the Lion of the Fields]}", icon="R", lvl=30, max_hp=9000, hp=9000, st=72, df=26, ac=0, mp=0, evasion=15,
                  crit_rate=5, crit_dmg=50, hp_rr=5, hp_ra=50, species="beast",
                  xp=700, enhancement_chances=None):
         if enhancement_chances is None:
@@ -350,4 +352,5 @@ class Rakarz(Monster):
         super().__init__(name, icon, lvl, max_hp, hp, st, df, ac, mp, evasion, crit_rate, crit_dmg, hp_rr, hp_ra,
                          species, xp,
                          respawn_delay=None, attack_cooldown=1.0,
-                         drop_chance=1.0, forced_rarity="blue", enhancement_chances=enhancement_chances)
+                         drop_chance=1.0, forced_rarity="blue", enhancement_chances=enhancement_chances,
+                         respawn_seconds=600)

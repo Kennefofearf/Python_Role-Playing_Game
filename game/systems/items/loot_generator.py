@@ -12,10 +12,10 @@ from systems.items.weapon_skill_tree import generate_rarity_layout
 RARITY_MAX_LEVEL = {"white": 10, "green": 20, "blue": 30, "yellow": 40, "purple": 50}
 
 
-def dbg(data):
-    with open("debug.txt", "a") as f:
-        f.write(json.dumps(data, indent=4))
-        f.write("\n\n")
+# def dbg(data):
+#     with open("debug.txt", "a") as f:
+#         f.write(json.dumps(data, indent=4))
+#         f.write("\n\n")
 
 
 def create_affix_pool(item_level, forced_rarity=None):

@@ -9,10 +9,10 @@ from UI.colors import get_rarity_color
 from UI.skill_tree_screen import open_skill_tree
 
 
-def dbg(data):
-    with open("debug.txt", "a") as f:
-        f.write(json.dumps(data, indent=4))
-        f.write("\n\n")
+# def dbg(data):
+#     with open("debug.txt", "a") as f:
+#         f.write(json.dumps(data, indent=4))
+#         f.write("\n\n")
 
 
 def add_wrapped_text(window, row, x, text, max_width, color=None):

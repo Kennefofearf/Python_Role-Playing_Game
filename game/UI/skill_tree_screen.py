@@ -7,10 +7,10 @@ import json
 ASSIGN_HOTKEY = {ord("1"): "1", ord("2"): "2", ord("3"): "3", ord("4"): "4"}
 
 
-def dbg(data):
-    with open("debug.txt", "a") as f:
-        f.write(json.dumps(data, indent=4))
-        f.write("\n\n")
+# def dbg(data):
+#     with open("debug.txt", "a") as f:
+#         f.write(json.dumps(data, indent=4))
+#         f.write("\n\n")
 
 
 def get_node_tier_rarity(slot_index):

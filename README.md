@@ -4,7 +4,7 @@
 
 ## About
 
-This is a terminal-based role-playing game developed with Python's `curses` library. Development started in February with a goal of committing at least once a day. After nearly eight months, the game is ready for a small demo. Development is ongoing, so expect occasional bugs or crashes. More content will be added over time.
+This is a terminal-based role-playing game developed with Python's `curses` library. Development started in January 2026 with a goal of committing at least once a day. After nearly 1 year, the game is ready for a full demo. Development is ongoing, so expect occasional bugs or crashes. More content will be added over time.
 
 ## Features
 
@@ -32,6 +32,7 @@ Keyboard and mouse are currently required.
 | Left click an inventory item  | View its description; additional controls appear in that window.               |
 | Right click an inventory item | Remove the item from your inventory.                                           |
 | Left click a skill tree node  | View its details; additional controls appear there.                            |
+| Press num 1-4 in node info    | Assign ability to the respective hotkey. (if applicable)                       |
 
 ## Installation
 
@@ -41,25 +42,24 @@ Download the demo from the repository's **Releases** page when a build is availa
 
 ### Gameplay and combat
 
-![Gameplay](images/gameplay.png)
+![Gameplay](images/gameplay_new.png)
 
-![Combat](images/combat.png)
+![Combat](images/combat_new.png)
 
 ### Inventory and progression
 
-![Inventory](images/inventory.png)
+![Inventory](images/inventory_new.png)
 
-![Abilities](images/abilities.png)
+![Abilities](images/abilities_new.png)
 
-![Skill tree](images/skill-tree.png)
+![Skill tree](images/skill-tree_new.png)
 
 ## Roadmap
 
-1. Add more skill tree nodes, layouts, enemies, and abilities.
-2. Create environments and maps.
-3. Balance gameplay.
-4. Fix bugs and polish the demo.
+1. Spells!
+2. Dungeons!
+3. Better balance!
 
 ## Known Issues
 
-- Resizing the window can crash the game. Try to avoid resizing it while playing. Full-screen mode should work.
+- Blessing of Health gives a little too much HP per skill point invested.

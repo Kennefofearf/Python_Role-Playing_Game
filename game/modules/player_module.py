@@ -286,9 +286,6 @@ class Player:
         return False
 
     def equip_ability(self, ability_id, slot):
-        with open("debug.txt", "a") as f:
-            f.write(f"Ability: {ability_id!r}, Slot: {slot}\n")
-            f.write(f"Equipped: {self.has_equipped_ability(ability_id)}\n")
 
         if not self.has_equipped_ability(ability_id):
             return False

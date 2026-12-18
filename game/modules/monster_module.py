@@ -176,7 +176,7 @@ class AntElite(Monster):
 
 
 class RoyalScoutAnt(Monster):
-    def __init__(self, name="-[Royal Scout Ant]-", icon="A", lvl=18, max_hp=1500, hp=1500, st=32, df=12, ac=0, mp=0,
+    def __init__(self, name="-[Royal Scout Ant]-", icon="A", lvl=18, max_hp=800, hp=800, st=32, df=12, ac=0, mp=0,
                  evasion=5, crit_rate=5, crit_dmg=50, hp_rr=10, hp_ra=30, species="insect",
                  xp=62, enhancement_chances=None):
         super().__init__(name, icon, lvl, max_hp, hp, st, df, ac, mp, evasion, crit_rate, crit_dmg, hp_rr, hp_ra,
@@ -186,9 +186,9 @@ class RoyalScoutAnt(Monster):
 
 
 class RoyalWarriorAnt(Monster):
-    def __init__(self, name="-[Royal Warrior Ant]-", icon="A", lvl=20, max_hp=2000, hp=2000, st=40, df=16, ac=0, mp=0,
+    def __init__(self, name="-[Royal Warrior Ant]-", icon="A", lvl=20, max_hp=1200, hp=1200, st=40, df=16, ac=0, mp=0,
                  evasion=5, crit_rate=5, crit_dmg=50, hp_rr=10, hp_ra=50, species="insect",
-                 xp=75, enhancement_chances=None):
+                 xp=80, enhancement_chances=None):
         super().__init__(name, icon, lvl, max_hp, hp, st, df, ac, mp, evasion, crit_rate, crit_dmg, hp_rr, hp_ra,
                          species, xp,
                          respawn_delay=None, attack_cooldown=2.0,
@@ -196,9 +196,9 @@ class RoyalWarriorAnt(Monster):
 
 
 class RoyalGuardAnt(Monster):
-    def __init__(self, name="-[Royal Guard Ant]-", icon="A", lvl=23, max_hp=2200, hp=2200, st=65, df=25, ac=0, mp=0,
+    def __init__(self, name="-[Royal Guard Ant]-", icon="A", lvl=23, max_hp=1500, hp=1500, st=65, df=25, ac=0, mp=0,
                  evasion=5, crit_rate=5, crit_dmg=50, hp_rr=10, hp_ra=100, species="insect",
-                 xp=150, enhancement_chances=None):
+                 xp=100, enhancement_chances=None):
         super().__init__(name, icon, lvl, max_hp, hp, st, df, ac, mp, evasion, crit_rate, crit_dmg, hp_rr, hp_ra,
                          species, xp,
                          respawn_delay=None, attack_cooldown=0.5,
@@ -206,7 +206,7 @@ class RoyalGuardAnt(Monster):
 
 
 class AntQueen(Monster):
-    def __init__(self, name="{[Ant Queen]}", icon="A", lvl=25, max_hp=6000, hp=6000, st=70, df=30, ac=0, mp=0, evasion=10,
+    def __init__(self, name="{[Ant Queen]}", icon="A", lvl=25, max_hp=7000, hp=7000, st=70, df=30, ac=0, mp=0, evasion=10,
                  crit_rate=5, crit_dmg=50, hp_rr=10, hp_ra=200, species="insect",
                  xp=500, enhancement_chances=None):
         if enhancement_chances is None:

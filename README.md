@@ -34,6 +34,18 @@ Keyboard and mouse are currently required.
 | Left click a skill tree node  | View its details; additional controls appear there.                            |
 | Press num 1-4 in node info    | Assign ability to the respective hotkey. (if applicable)                       |
 
+## Interface
+
+![Interface](images/interface.png)
+
+1. Character Sheet
+2. Equipped abilities with respective hotkeys
+3. Target info window
+4. Gameplay window
+5. Combat Log
+6. Gear progress window
+7. XP bar
+
 ## Installation
 
 Download the demo from the repository's **Releases** page when a build is available. Follow the instructions included with that release.

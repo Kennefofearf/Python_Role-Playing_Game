@@ -44,11 +44,11 @@ gems = []
 
 ABILITY_KEYS = {ord("1"): "1", ord("2"): "2", ord("3"): "3", ord("4"): "4"}
 
-MIN_HEIGHT = 30
-MIN_WIDTH = 120
+MIN_HEIGHT = 50
+MIN_WIDTH = 160
 
-DEFAULT_HEIGHT = 60
-DEFAULT_WIDTH = 150
+DEFAULT_HEIGHT = 80
+DEFAULT_WIDTH = 180
 
 os.system(f"mode con: cols={DEFAULT_WIDTH} lines={DEFAULT_HEIGHT}")
 

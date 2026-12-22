@@ -2,6 +2,7 @@ import curses
 import time
 import os
 
+from pathlib import Path
 from UI.title_screen import title_screen
 from systems.combat.ability_logic import use_ability, update_active_effects, update_cooldowns
 from curses import wrapper
@@ -33,7 +34,10 @@ from data.maps.sw_island_rules import ENEMY_TYPES, get_enemy_spawns, gem_pickup_
 from data.stat_pickups import STAT_PICKUPS
 from systems.convert_xp_file import load_xp
 
-filename = r"C:\Users\Kenny\PycharmProjects\ASCIIProject\game\maps\SW_Island.xp"
+BASE_DIR = Path(__file__).resolve().parent
+MAP_DIR = BASE_DIR / "maps"
+
+filename = "SW_Island.xp"
 
 enemies = []
 gems = []
@@ -254,7 +258,7 @@ def gamestart(stdscr, player):
 
     stdscr.clear()
 
-    game_map = load_xp(filename)
+    game_map = load_xp(MAP_DIR / filename)
     color_ids = {}
     pair_ids = {}
 

@@ -53,6 +53,31 @@ DEFAULT_WIDTH = 180
 os.system(f"mode con: cols={DEFAULT_WIDTH} lines={DEFAULT_HEIGHT}")
 
 
+def check_terminal_size(stdscr, min_h, min_w):
+    while True:
+        screen_h, screen_w = stdscr.getmaxyx()
+
+        if screen_h >= min_h and screen_w >= min_w:
+            stdscr.clear()
+            return
+
+        stdscr.erase()
+
+        messages = [
+            "Terminal window is too small!",
+            f"Required: {min_w} x {min_h}",
+            f"Current: {screen_w} x {screen_h}",
+            "Reduce your font size or maximize the window."
+        ]
+
+        for row, message in enumerate(messages):
+            if row < screen_h and screen_w > 1:
+                stdscr.addnstr(row, 0, message, screen_w - 1)
+
+        stdscr.refresh()
+        curses.napms(200)
+
+
 def reset_enemies():
     enemies.clear()
 
@@ -265,6 +290,7 @@ def gamestart(stdscr, player):
     player.position = [75, 21]
 
     # Window rendering
+    check_terminal_size(stdscr, 50, 160)
 
     stdscr.border(ord("#"), ord("#"), ord("#"), ord("#"), ord("O"), ord("O"), ord("O"), ord("O"))
     stdscr.refresh()

@@ -5,7 +5,9 @@ a = Analysis(
     ['game/main.py'],
     pathex=[],
     binaries=[],
-    datas=[],
+    datas=[
+    ('game/maps', 'maps'),
+    ],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},

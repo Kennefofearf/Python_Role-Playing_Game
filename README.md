@@ -75,3 +75,4 @@ Download the demo from the repository's **Releases** page when a build is availa
 ## Known Issues
 
 - Blessing of Health gives a little too much HP per skill point invested.
+- Resizing the window may cause crashes or strange UI behavior

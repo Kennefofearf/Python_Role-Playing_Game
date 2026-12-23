@@ -27,6 +27,6 @@ def calculate_viewport(screen_h, screen_w):
     start_x = 42
 
     world_height = screen_h - 14 - start_y
-    world_width = screen_w - 84
+    world_width = screen_w - 80
 
     return start_y, start_x, world_height, world_width

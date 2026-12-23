@@ -33,7 +33,7 @@ def draw_xp_bar(xp_bar, player):
     self.xp_bar_text = '=' * bar_count
 
     xp_bar.addstr(1, 1, f"[")
-    xp_bar.addstr(1, 2, f"{player.xp_bar_text}", curses.color_pair(MAGENTA))
+    xp_bar.addstr(1, 2, f"{xp_bar_text}", curses.color_pair(MAGENTA))
     xp_bar.addstr(1, w - 2, f"]")
 
     xp_bar.refresh()

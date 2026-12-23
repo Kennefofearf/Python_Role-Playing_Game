@@ -24,7 +24,7 @@ class Camera:
 
 def calculate_viewport(screen_h, screen_w):
     start_y = 7
-    start_x = 41
+    start_x = 40
 
     world_height = screen_h - 14 - start_y
     world_width = screen_w - 80

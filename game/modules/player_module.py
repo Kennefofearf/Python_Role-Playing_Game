@@ -355,8 +355,8 @@ class Player:
             hp_gain = random.choice([5, 7, 7, 7, 10, 20])
 
             if combat_messages is not None:
-                combat_messages.append([(f"Congratulations! You have reached Level {self.lvl}!!!",
-                                         curses.color_pair(MAGENTA))])
+                combat_messages.append([(f"Congratulations! You have reached Level {self.lvl}!!!", 
+                                         MAGENTA)])
 
             self.base_max_hp += hp_gain
             self._hp += hp_gain

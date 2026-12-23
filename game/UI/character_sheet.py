@@ -86,7 +86,7 @@ def draw_character_sheet(character_sheet_window, player):
         color = get_rarity_color(item)
 
         character_sheet_window.addstr(row, 2, f"{slot}:")
-        character_sheet_window.addnstr(row + 1, 2, item.name, sheet_x - 3, curses.color_pair(color))
+        character_sheet_window.addnstr(row + 1, 2, item.display_name, sheet_x - 3, curses.color_pair(color))
         character_sheet_window.addstr(row + 2, 2, f"Lvl: {item.lvl} / {item.max_lvl}")
 
         row += 3 if spacing == 1 else 4

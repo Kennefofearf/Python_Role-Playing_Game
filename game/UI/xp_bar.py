@@ -30,7 +30,7 @@ def draw_xp_bar(xp_bar, player):
     bar_count = int((progress / player.total_req_xp) * bar_width)
     bar_count = max(0, min(bar_width, bar_count))
 
-    self.xp_bar_text = '=' * bar_count
+    xp_bar_text = '=' * bar_count
 
     xp_bar.addstr(1, 1, f"[")
     xp_bar.addstr(1, 2, f"{xp_bar_text}", curses.color_pair(MAGENTA))

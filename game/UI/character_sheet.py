@@ -7,7 +7,7 @@ from data.weapon import Weapon
 def create_character_sheet(stdscr):
     screen_y, screen_x = stdscr.getmaxyx()
 
-    sheet_height =screen_y - 14
+    sheet_height = screen_y - 11
     sheet_width = 40
 
     start_y = 0

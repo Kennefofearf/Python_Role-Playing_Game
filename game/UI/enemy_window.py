@@ -8,9 +8,10 @@ from modules.player_module import Player
 def create_enemy_window(stdscr):
     screen_h, screen_w = stdscr.getmaxyx()
 
-    win_h, win_w = 7, 72
+    win_h = 7
+    win_w = screen_w - 78
 
-    start_y, start_x = 0, (screen_w - win_w) // 2
+    start_y, start_x = 0, 39
     target_window = curses.newwin(win_h, win_w, start_y, start_x)
 
     target_window.erase()

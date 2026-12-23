@@ -8,7 +8,7 @@ from UI.colors import UNAVAILABLE, YELLOW
 def create_action_bar(stdscr):
     screen_y, screen_x = stdscr.getmaxyx()
 
-    sheet_height = screen_y - 14
+    sheet_height = screen_y - 11
     sheet_width = 40
 
     start_y = 0

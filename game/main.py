@@ -24,7 +24,7 @@ from UI.create_game_windows import create_game_windows
 from UI.map_editor import map_editor
 from UI.visual_effects import update_visual_effects, get_entity_color
 from modules.player_module import Player
-from modules.camera_module import Camera
+from modules.camera_module import calculate_viewport, Camera
 from systems.player_persistence.save_character import player_to_dict
 from systems.player_persistence.player_to_json import player_dict_to_json
 from systems.maps.map_system import display_xp_map
@@ -312,10 +312,9 @@ def gamestart(stdscr, player):
     window_too_small = False
 
     last_y, last_x = stdscr.getmaxyx()
-    start_y = last_y // 8
-    world_height = start_y + (start_y * 4) + 4
-    world_width = 70 - 1 - 1
-    start_x = (last_x - world_width) // 2
+
+    start_y, start_x, world_height, world_width = calculate_viewport(last_y, last_x)
+
     camera = Camera(world_height, world_width)
 
     render_cache = {}
@@ -343,6 +342,7 @@ def gamestart(stdscr, player):
             (
                 enemy_window,
                 character_sheet,
+                xp_bar,
                 outer,
                 inner,
                 outer_h,
@@ -352,8 +352,13 @@ def gamestart(stdscr, player):
                 log_height
             ) = create_game_windows(stdscr, player)
 
-            redraw_map = True
             last_y, last_x = y_max, x_max
+
+            start_, start_x, camera.height, camera.width = calculate_viewport(last_y, last_x)
+
+            prev_positions.clear()
+            last_view = None
+            redraw_map = True
             window_too_small = False
 
         camera.follow(player.position[0], player.position[1], len(game_map), len(game_map[0]))
@@ -434,9 +439,9 @@ def gamestart(stdscr, player):
                 map_y = my - start_y + camera.y
                 map_x = mx - start_x + camera.x
 
-            clicked, picked = mouse_actions(map_x, map_y, bstate, player)
-            selected = picked
-            player.target = picked
+                clicked, picked = mouse_actions(map_x, map_y, bstate, player)
+                selected = picked
+                player.target = picked
 
             scroll_offset = handle_scroll_log(inner, mx, my, bstate, scroll_offset, combat_messages, log_height)
 

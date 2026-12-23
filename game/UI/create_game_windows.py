@@ -9,17 +9,17 @@ from UI.xp_bar import create_xp_bar
 def create_game_windows(stdscr, player):
     stdscr.clear()
 
+    stdscr.border(ord("#"), ord("#"), ord("#"), ord("#"), ord("O"), ord("O"), ord("O"), ord("O"))
+
     enemy_window = create_enemy_window(stdscr)
-    character_sheet = create_character_sheet(stdscr, player)
-    xp_bar = create_xp_bar(stdscr, player)
+    character_sheet = create_character_sheet(stdscr)
+    xp_bar = create_xp_bar(stdscr)
     outer, inner, outer_h, outer_w = create_combat_log_windows(stdscr)
     #player_window = create_player_window(stdscr)
     gear_progress_window = create_gear_progress_window(stdscr)
     action_bar = create_action_bar(stdscr)
 
     log_height = inner.getmaxyx()[0]
-
-    stdscr.border(ord("#"), ord("#"), ord("#"), ord("#"), ord("O"), ord("O"), ord("O"), ord("O"))
 
     return (
         enemy_window,

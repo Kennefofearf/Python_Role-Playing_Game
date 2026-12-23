@@ -20,3 +20,13 @@ class Camera:
 
         self.y = max(0, min(self.y, max_y))
         self.x = max(0, min(self.x, max_x))
+
+
+def calculate_viewport(screen_h, screen_w):
+    start_y = 7
+    start_x = 42
+
+    world_height = screen_h - 14 - start_y
+    world_width = screen_w - 84
+
+    return start_y, start_x, world_height, world_width

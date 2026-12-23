@@ -5,7 +5,7 @@ def create_combat_log_windows(stdscr):
     screen_h, screen_w = stdscr.getmaxyx()
 
     outer_h = 10
-    outer_w = 80
+    outer_w = screen_w - 23
 
     y = (screen_h - outer_h) - 1
     x = 2

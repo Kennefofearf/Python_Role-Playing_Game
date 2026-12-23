@@ -1,0 +1,36 @@
+name: Build Windows Test Game
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+
+      - name: Setup Python
+  uses: actions/setup-python@v6
+  with:
+    python-version: '3.11'
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyinstaller windows-curses
+
+      - name: Build game
+        run: |
+          python -m PyInstaller --clean --noconfirm PythonRolePlayingGame.spec
+
+      - name: Upload game
+        uses: actions/upload-artifact@v4
+        with:
+          name: Game-Windows-Test
+          path: dist/
+          if-no-files-found: error

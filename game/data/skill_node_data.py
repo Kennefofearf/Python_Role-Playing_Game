@@ -427,7 +427,7 @@ COMMON_NODES = {
                 stats={},
                 requires=[],
                 unlocks=["vault"],
-                skill_tags=["weapon, armor"]
+                skill_tags=["weapon", "armor"]
             ),
             "aura of strength": Node(
                 name="Aura of Strength",
@@ -437,7 +437,7 @@ COMMON_NODES = {
                 stats={},
                 requires=[],
                 unlocks=["aura of strength"],
-                skill_tags=["weapon, armor"]
+                skill_tags=["weapon", "armor"]
             ),
         }
 

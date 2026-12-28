@@ -112,10 +112,6 @@ class Player:
 
         return self.base_st + bonus
 
-    # @st.setter
-    # def st(self, value):
-    #     self._st = max(0, value)
-
     @property
     def df(self):
         bonus = 0

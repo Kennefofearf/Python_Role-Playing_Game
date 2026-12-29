@@ -90,13 +90,6 @@ class Player:
 
         return self.base_max_hp + bonus
 
-    # @max_hp.setter
-    # def max_hp(self, value):
-    #     self._max_hp = max(1, value)
-    #
-    #     if self._hp > self.max_hp:
-    #         self._hp = self.max_hp
-
     @property
     def st(self):
         bonus = 0

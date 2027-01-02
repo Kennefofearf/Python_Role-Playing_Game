@@ -439,6 +439,20 @@ COMMON_NODES = {
                 unlocks=["aura of strength"],
                 skill_tags=["weapon", "armor"]
             ),
+
+            # Spells
+
+            "firebolt": Node(
+                name="Firebolt",
+                tooltip="Launch a bolt of flame at the enemy. Deals 80 damage and causes the target to burn for "
+                        "40 additional damage over 8 seconds.",
+                points=0,
+                max_points=1,
+                stats={},
+                requires=[],
+                unlocks=["firebolt"],
+                skill_tags=["weapon", "armor"]
+            ),
         }
 
 BLUE_NODES = {
